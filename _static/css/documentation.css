@@ -13,6 +13,11 @@ html:root {
   font-size: 18px;
 }
 
+.yue p, .yue ul.simple p, .yue ol.simple p {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
 .yue h1, .yue h2, .yue h3, .yue h4, .yue h5, .yue h6 {
   font-family: var(--sy-f-heading);
   font-weight: bold;
