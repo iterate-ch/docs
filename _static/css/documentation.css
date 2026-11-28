@@ -26,7 +26,6 @@ section ol.arabic > li {
    position: relative;
    counter-increment: step-counter;
    padding-left: 10px;
-   padding-bottom: 10px;
 }
 
 section ol > li::before {
@@ -34,7 +33,12 @@ section ol > li::before {
   content: counter(step-counter);
   background-color: var(--sy-c-border);
   color: white;
-  padding: 2px 10px;
+  /* Fixed square box so the circle does not depend on font metrics */
+  box-sizing: border-box;
+  width: 1.6em;
+  height: 1.6em;
+  line-height: 1.6em;
+  padding: 0;
   border-radius: 50%;
   position: absolute;
   display: block;
