@@ -10,7 +10,6 @@ clouda
 cloudfiles
 entercloudsuite
 flexcloud
-hubic
 infomaniak
 internap
 memset
