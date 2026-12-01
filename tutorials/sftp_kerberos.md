@@ -8,13 +8,13 @@ Configure Kerberos Authentication for SFTP
 * Mountain Duck [6.0.0](https://mountainduck.io/changelog/) or later required
 :::
 
-Authentication with Kerberos is attempted after public key authentication and before prompting for a password when no password is saved for the bookmark. Without a valid ticket the method is skipped and the login continues with the next authentication method offered by the server.
+Authentication with Kerberos is attempted after public key authentication and before prompting for a password when no password is saved for the bookmark. Without a valid ticket the method is skipped and the login continues with the next authentication method offered by the server. Kerberos authentication can be [disabled](#kerberos-configuration) with the hidden configuration option `ssh.authentication.gssapi.enable`.
 
 ## Requirements
 
 - The server running OpenSSH is configured with `GSSAPIAuthentication yes` in `sshd_config` and has a keytab with the service principal `host/server.example.com@EXAMPLE.COM` for its fully qualified hostname. Refer to your administrator.
 - Your principal such as `user@EXAMPLE.COM` is allowed to log in to the account on the server. By default the principal `user@EXAMPLE.COM` maps to the account `user`. Additional principals are listed in `~/.k5login` of the account on the server.
-- The Kerberos configuration with the default realm and the Key Distribution Center (KDC) of your organization is found in `/etc/krb5.conf` or can be looked up in DNS. Alternatively set the [realm in the bookmark](#kerberos-realm-per-bookmark).
+- The Key Distribution Center (KDC) of the realm of the server is found in the [Kerberos configuration](#kerberos-configuration) or can be looked up in DNS. The realm of the server is determined from the Kerberos configuration, the [realm in the bookmark](#kerberos-realm-per-bookmark) or else is assumed to be the realm of your ticket.
 - On Windows, [MIT Kerberos for Windows](https://web.mit.edu/kerberos/dist/) is installed to obtain the ticket.
 
 ## Setup
@@ -49,16 +49,16 @@ Authentication with Kerberos is attempted after public key authentication and be
    The hostname must match the service principal in the keytab of the server. Connecting using an IP address or a short hostname may fail when it cannot be resolved to the fully qualified name.
    :::
 
-5. Optionally enter the realm such as `EXAMPLE.COM` in _Kerberos Realm_ in the _More Options_ tab of the bookmark when no default realm is configured or the server belongs to a [different realm](#kerberos-realm-per-bookmark).
+5. Optionally enter the realm such as `EXAMPLE.COM` in _Kerberos Realm_ in the _More Options_ tab of the bookmark when the server belongs to a [different realm](#kerberos-realm-per-bookmark) than your ticket.
 
 6. Connect to the server. No prompt is displayed when the ticket is accepted.
 
 ::::
 ::::{group-tab} Windows
 
-The ticket of _MIT Kerberos for Windows_ is kept in memory by its credentials cache server and cannot be read directly.The ticket granting ticket is copied to a temporary credentials cache file for the login using the `klist.exe` and `kcpytkt.exe` tools of MIT Kerberos for Windows. The temporary file is deleted afterwards.
+The ticket of _MIT Kerberos for Windows_ is kept in memory by its credentials cache server and cannot be read directly. When MIT Kerberos for Windows is installed, the ticket granting ticket is copied to a temporary credentials cache file for the login using the `klist.exe` and `kcpytkt.exe` tools of MIT Kerberos for Windows. The temporary file is deleted afterwards.
 
-1. Install [MIT Kerberos for Windows](https://web.mit.edu/kerberos/dist/). The tools are looked up in `%ProgramFiles%\MIT\Kerberos\bin`.
+1. Install [MIT Kerberos for Windows](https://web.mit.edu/kerberos/dist/) in the default location. The tools are only looked up in `MIT\Kerberos\bin` of the _Program Files_ folders `%ProgramW6432%`, `%ProgramFiles%` and `%ProgramFiles(x86)%`.
 
 2. Obtain a ticket for your principal with _MIT Kerberos Ticket Manager_ or from the command line. Enter the password of your Kerberos account when prompted.
    ```
@@ -76,26 +76,34 @@ The ticket of _MIT Kerberos for Windows_ is kept in memory by its credentials ca
    The hostname must match the service principal in the keytab of the server. Connecting using an IP address or a short hostname may fail when it cannot be resolved to the fully qualified name.
    :::
 
-5. Check _Use MIT Kerberos_ in the bookmark.
+5. Optionally enter the realm such as `EXAMPLE.COM` in _Kerberos Realm_ when the server belongs to a [different realm](#kerberos-realm-per-bookmark) than your ticket. The configuration `krb5.ini` of MIT Kerberos for Windows in `%ProgramData%\MIT\Kerberos5` is not read.
 
-6. Enter the realm such as `EXAMPLE.COM` in _Kerberos Realm_. This is required unless the [Kerberos configuration](#kerberos-configuration) is found. The configuration `krb5.ini` of MIT Kerberos for Windows in `%ProgramData%\MIT\Kerberos5` is not read.
-
-7. Connect to the server. No prompt is displayed when the ticket is accepted.
+6. Connect to the server. No prompt is displayed when the ticket is accepted.
 
 ::::
 :::::
 
 ## Kerberos Realm per Bookmark
 
-Set the realm of the server such as `EXAMPLE.COM` in _Kerberos Realm_ of the [bookmark](../cyberduck/bookmarks.md#bookmark-options) when no default realm is configured on your computer or the server belongs to a different realm than the default realm. The field is found in the _More Options_ tab on macOS.
+The service principal of the server such as `host/server.example.com@EXAMPLE.COM` is composed from the hostname and the realm of the server. The realm is determined in the following order.
 
-For a connection with a realm set in the bookmark, a temporary Kerberos configuration with this default realm replaces any [configuration file](#kerberos-configuration). The KDC of the realm is looked up from DNS SRV records unless set with the hidden configuration option `java.security.krb5.kdc`. Other settings from your configuration file such as `[domain_realm]` mappings do not apply to this connection.
+1. The realm set in _Kerberos Realm_ of the [bookmark](../cyberduck/bookmarks.md#bookmark-options). The field is found in the _More Options_ tab on macOS.
+2. The realm the hostname is mapped to in `[domain_realm]` or else the `default_realm` of the [Kerberos configuration](#kerberos-configuration).
+3. The realm of your ticket such as `EXAMPLE.COM` for the principal `user@EXAMPLE.COM`.
+
+Set the realm in the bookmark when the server belongs to a different realm than your ticket and no Kerberos configuration maps the hostname to it. The KDC of the realm is looked up in `[realms]` of the Kerberos configuration or from DNS SRV records. The realm only applies to this connection and the Kerberos configuration is not changed.
 
 The realm is saved in the bookmark as the property `ssh.authentication.gssapi.realm` and can also be set in a [`.duck` bookmark file](hidden_properties.md#in-duck-bookmark-files).
 
 ## Kerberos Configuration
 
-The Kerberos configuration is read from `/etc/krb5.conf` or on macOS from `~/Library/Preferences/edu.mit.Kerberos` and `/Library/Preferences/edu.mit.Kerberos` first when found. A minimal configuration for the realm `EXAMPLE.COM` looks like
+A Kerberos configuration is optional when the realm of the server matches the realm of your ticket and the KDC can be looked up from DNS SRV records. The Kerberos configuration is read from
+
+- macOS: `~/Library/Preferences/edu.mit.Kerberos`, `/Library/Preferences/edu.mit.Kerberos` or `/etc/krb5.conf`
+- Linux: `/etc/krb5.conf`
+- Windows: `krb5.ini` in the Windows directory such as `C:\Windows\krb5.ini`
+
+A minimal configuration for the realm `EXAMPLE.COM` looks like
 ```
 [libdefaults]
     default_realm = EXAMPLE.COM
@@ -111,27 +119,19 @@ The Kerberos configuration is read from `/etc/krb5.conf` or on macOS from `~/Lib
 
 Omit the `[realms]` section and add `dns_lookup_kdc = true` to `[libdefaults]` to look up the KDC from `_kerberos._tcp` and `_kerberos._udp` DNS SRV records of the realm instead.
 
-The following [hidden configuration options](hidden_properties.md) apply to all connections. Options marked as per bookmark can be set for a single bookmark as well.
+The following [hidden configuration options](hidden_properties.md) can be set for all connections or for a single bookmark.
 
-| Option                                  | Description                                                                                                                                                                           |
-|-----------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `java.security.krb5.conf`               | Path to a Kerberos configuration file to use instead of the default location such as `/etc/krb5.conf`.                                                                                |
-| `java.security.krb5.realm`              | Default realm such as `EXAMPLE.COM` overriding the configuration file. Must be set together with `java.security.krb5.kdc`.                                                            |
-| `java.security.krb5.kdc`                | Hostname of the KDC for the default realm overriding the configuration file. Must be set together with `java.security.krb5.realm`. Separate multiple KDCs with `:`.                  |
-| `ssh.authentication.gssapi.ticketcache` | Path to a credentials cache file to read the ticket from instead of the default cache. Obtain a ticket written to the file with `kinit -c /path/to/file user@EXAMPLE.COM`.            |
-| `ssh.authentication.gssapi.realm`       | Per bookmark. Default realm for the connection set with _Kerberos Realm_ in the bookmark. Refer to [Kerberos Realm per Bookmark](#kerberos-realm-per-bookmark).                     |
-| `ssh.authentication.gssapi.mit`         | Per bookmark. Windows only. Set to `true` to copy the ticket from the credentials cache of MIT Kerberos for Windows. Set with _Use MIT Kerberos_ in the bookmark.                    |
-| `ssh.authentication.gssapi.mit.path`    | Windows only. Folder with `klist.exe` and `kcpytkt.exe` of MIT Kerberos for Windows when not installed in `%ProgramFiles%\MIT\Kerberos\bin`.                                       |
+| Option                                    | Description                                                                                                                                                                                          |
+|-------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `ssh.authentication.gssapi.enable`        | Set to `false` to disable Kerberos authentication. Defaults to `true`.                                                                                                                               |
+| `ssh.authentication.gssapi.ticketcache`   | Path to a credentials cache file to read the ticket from instead of the default cache. Obtain a ticket written to the file with `kinit -c /path/to/file user@EXAMPLE.COM`.                           |
+| `ssh.authentication.gssapi.realm`         | Realm of the server set with _Kerberos Realm_ in the bookmark. Refer to [Kerberos Realm per Bookmark](#kerberos-realm-per-bookmark).                                                                 |
+| `ssh.authentication.gssapi.mit`           | Windows only. Set to `false` to not copy the ticket from the credentials cache of MIT Kerberos for Windows. Defaults to `true`. Has no effect when MIT Kerberos for Windows is not installed.        |
 
-Example to set the realm and KDC for Cyberduck on macOS.
+Example to disable Kerberos authentication for Cyberduck on macOS.
 ```
-defaults write ch.sudo.cyberduck java.security.krb5.realm EXAMPLE.COM
-defaults write ch.sudo.cyberduck java.security.krb5.kdc kdc.example.com
+defaults write ch.sudo.cyberduck ssh.authentication.gssapi.enable false
 ```
-
-:::{note}
-A KDC set with `java.security.krb5.kdc` is always contacted on the default port `88`. Use a configuration file with `kdc = kdc.example.com:port` for a KDC listening on a different port.
-:::
 
 ## Connection Profiles
 
@@ -156,7 +156,7 @@ Authentication fails when the clock of your computer differs by more than five m
 :::
 
 :::{warning}
-On Windows, when you are prompted for a password, verify `klist.exe` of MIT Kerberos for Windows lists a ticket granting ticket `krbtgt/EXAMPLE.COM@EXAMPLE.COM` for your realm. When MIT Kerberos for Windows is installed in a different folder, set the hidden configuration option `ssh.authentication.gssapi.mit.path` to the folder containing `klist.exe` and `kcpytkt.exe`.
+On Windows, when you are prompted for a password, verify `klist.exe` of MIT Kerberos for Windows lists a ticket granting ticket `krbtgt/EXAMPLE.COM@EXAMPLE.COM` for your realm. MIT Kerberos for Windows installed in a folder other than `MIT\Kerberos\bin` in _Program Files_ is not found.
 :::
 
 :::{note}
@@ -169,4 +169,4 @@ The `GSSAPIAuthentication` directive in `~/.ssh/config` is not required. The aut
 - [`GSSAPIAuthentication` in sshd_config](https://man.openbsd.org/sshd_config#GSSAPIAuthentication)
 - [RFC 4462: GSS-API Authentication and Key Exchange for SSH](https://www.rfc-editor.org/rfc/rfc4462)
 - [MIT Kerberos: krb5.conf](https://web.mit.edu/kerberos/krb5-latest/doc/admin/conf_files/krb5_conf.html)
-- [Java Kerberos Requirements](https://docs.oracle.com/en/java/javase/21/security/kerberos-requirements1.html) for the lookup of the configuration file and the system properties `java.security.krb5.realm` and `java.security.krb5.kdc`.
+- [Java Kerberos Requirements](https://docs.oracle.com/en/java/javase/21/security/kerberos-requirements1.html) for the lookup of the configuration file.

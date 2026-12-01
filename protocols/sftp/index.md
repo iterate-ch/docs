@@ -256,9 +256,9 @@ Alternatively you can select the public key file in the [bookmark](../../cyberdu
 
 Authentication with the method `gssapi-with-mic` using a _Kerberos_ ticket obtained with `kinit` is supported. The method is attempted after public key authentication and before prompting for a password when no password is saved for the bookmark. Without a valid ticket the login continues with the next authentication method. Connect using the fully qualified hostname matching the service principal of the server.
 
-The Kerberos configuration is read from the default location such as `/etc/krb5.conf`. Use the [hidden configuration options](../../tutorials/hidden_properties.md) `java.security.krb5.conf` to set a different configuration file or `java.security.krb5.realm` and `java.security.krb5.kdc` to set the realm and KDC without a configuration file.
+The Kerberos configuration is read from the default location such as `/etc/krb5.conf`. Without a configuration, the realm of the server is assumed to be the realm of your ticket and the KDC is looked up from DNS. On Windows, the ticket is read from [MIT Kerberos for Windows](https://web.mit.edu/kerberos/dist/) when installed. Disable Kerberos authentication with the [hidden configuration option](../../tutorials/hidden_properties.md) `ssh.authentication.gssapi.enable` set to `false`.
 
-Set the realm of the server in _Kerberos Realm_ of the [bookmark](../../cyberduck/bookmarks.md#bookmark-options) when no default realm is configured or the server belongs to a different realm.
+Set the realm of the server in _Kerberos Realm_ of the [bookmark](../../cyberduck/bookmarks.md#bookmark-options) when the server belongs to a different realm than your ticket.
 
 :::{admonition} Tutorial
 :class: tip
