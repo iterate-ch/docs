@@ -94,7 +94,6 @@ Refer to the [Cyberduck CLI](../../cli/index.md) documentation for more operatio
 - [Cloud A](clouda.md)
 - [AURO](auro.md)
 - [OVH](ovh.md)
-- [HubiC (OVH)](hubic.md)
 - [Zetta.IO](zetta.io.md)
 - [Infomaniak](infomaniak.md)
 - [OpenStack FlexCloud](flexcloud.md)
