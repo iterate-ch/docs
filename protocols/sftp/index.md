@@ -251,7 +251,7 @@ Alternatively you can select the public key file in the [bookmark](../../cyberdu
 ### Kerberos (GSSAPI) Authentication
 
 :::{important}
-* Cyberduck [9.6.0](https://cyberduck.io/changelog/) or later required
+* Cyberduck [9.7.0](https://cyberduck.io/changelog/) or later required
 :::
 
 Authentication with the method `gssapi-with-mic` using a _Kerberos_ ticket obtained with `kinit` is supported. The method is attempted after public key authentication and before prompting for a password when no password is saved for the bookmark. Without a valid ticket the login continues with the next authentication method. Connect using the fully qualified hostname matching the service principal of the server.
