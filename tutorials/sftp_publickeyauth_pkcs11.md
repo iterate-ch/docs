@@ -67,10 +67,7 @@ Only keys with a matching certificate on the card are found. Cards holding a key
 
 1. Install the _PKCS#11_ module for your card. No module is bundled with Cyberduck on Windows. [OpenSC](https://github.com/OpenSC/OpenSC/releases) supports many cards including _PIV_, _CAC_ and _OpenPGP_ cards and hardware tokens such as a _YubiKey_ with the _PIV_ application. Choose the 64-bit installer.
 
-2. Set the [hidden configuration option](hidden_properties.md) `connection.keystore.pkcs11.library` to the path of the module and restart Cyberduck. Write the path with forward slashes.
-   ```
-   connection.keystore.pkcs11.library=C:/Program Files/OpenSC Project/OpenSC/pkcs11/opensc-pkcs11.dll
-   ```
+2. Keep the default installation folder. The module `C:\Program Files\OpenSC Project\OpenSC\pkcs11\opensc-pkcs11.dll` is found with no further configuration. For a module installed elsewhere or from the vendor of your card, [use a different module](#use-a-different-module).
 
 3. Add the public key of the key on the card to the `authorized_keys` in your `~/.ssh` directory on the server running OpenSSH. The public key is usually provided by the issuer of the card or can be read from the card with `ssh-keygen -D` and the path of the module.
 
@@ -93,7 +90,7 @@ Only keys with a matching certificate on the card are found. Cards holding a key
 
 ## Use a Different Module
 
-The bundled _OpenSC_ module is used by default on macOS. To use the module from the vendor of your card instead, refer to it in your OpenSSH configuration file `~/.ssh/config`. On Windows, set the path of the module with the hidden configuration option as described above.
+The bundled _OpenSC_ module is used by default on macOS and an installed _OpenSC_ module on Windows. To use the module from the vendor of your card instead, refer to it in your OpenSSH configuration file `~/.ssh/config`.
 
 ```
 Host *
@@ -124,7 +121,7 @@ When no key from the card is offered, verify the card holds a certificate for th
 :::
 
 :::{warning}
-When the connection continues with a prompt for a password with no prompt for the PIN before, no card was found or the module could not be loaded. Verify the card is inserted and that a path set with `PKCS11Provider` works with `ssh -I`. On Windows, verify the path set with `connection.keystore.pkcs11.library`.
+When the connection continues with a prompt for a password with no prompt for the PIN before, no card was found or the module could not be loaded. Verify the card is inserted and that a path set with `PKCS11Provider` works with `ssh -I`. On Windows, verify OpenSC is installed in the default installation folder or the path set with `connection.keystore.pkcs11.library`.
 :::
 
 :::{note}

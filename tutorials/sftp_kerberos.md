@@ -58,7 +58,7 @@ Authentication with Kerberos is attempted after public key authentication and be
 
 The ticket of _MIT Kerberos for Windows_ is kept in memory by its credentials cache server and cannot be read directly. When MIT Kerberos for Windows is installed, the ticket granting ticket is copied to a temporary credentials cache file for the login using the `klist.exe` and `kcpytkt.exe` tools of MIT Kerberos for Windows. The temporary file is deleted afterwards.
 
-1. Install [MIT Kerberos for Windows](https://web.mit.edu/kerberos/dist/) in the default location. The tools are only looked up in `MIT\Kerberos\bin` of the _Program Files_ folders `%ProgramW6432%`, `%ProgramFiles%` and `%ProgramFiles(x86)%`.
+1. Install [MIT Kerberos for Windows](https://web.mit.edu/kerberos/dist/) in the default location. The tools are looked up in `MIT\Kerberos\bin` of the _Program Files_ folders `%ProgramW6432%`, `%ProgramFiles%` and `%ProgramFiles(x86)%`. For an installation in a different folder, set the [hidden configuration option](hidden_properties.md) `ssh.authentication.gssapi.mit.directory` to the folder containing `klist.exe` and `kcpytkt.exe`.
 
 2. Obtain a ticket for your principal with _MIT Kerberos Ticket Manager_ or from the command line. Enter the password of your Kerberos account when prompted.
    ```
@@ -156,7 +156,7 @@ Authentication fails when the clock of your computer differs by more than five m
 :::
 
 :::{warning}
-On Windows, when you are prompted for a password, verify `klist.exe` of MIT Kerberos for Windows lists a ticket granting ticket `krbtgt/EXAMPLE.COM@EXAMPLE.COM` for your realm. MIT Kerberos for Windows installed in a folder other than `MIT\Kerberos\bin` in _Program Files_ is not found.
+On Windows, when you are prompted for a password, verify `klist.exe` of MIT Kerberos for Windows lists a ticket granting ticket `krbtgt/EXAMPLE.COM@EXAMPLE.COM` for your realm. MIT Kerberos for Windows installed in a folder other than `MIT\Kerberos\bin` in _Program Files_ is only found with the hidden configuration option `ssh.authentication.gssapi.mit.directory` set.
 :::
 
 :::{note}
