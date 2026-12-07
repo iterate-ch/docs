@@ -122,10 +122,11 @@ A certificate on a smartcard is available in two ways, which can be combined.
   the personal certificate store of the user when the card is inserted. They are listed with no configuration in the
   application and Windows prompts for the PIN of the card when signing. With the driver for _PIV_ cards included with
   Windows, only the certificate for _PIV Authentication_ in slot 9a is available.
-- **_PKCS#11_ module:** No module is bundled with the application. When [OpenSC](https://github.com/OpenSC/OpenSC/releases)
-  for Windows (64-bit) is installed in the default location, its module is used with no further configuration. To use the
-  module from the vendor of your card instead, set `connection.keystore.pkcs11.library` to the path of the module,
-  written with forward slashes. All certificates on the card are then listed, such as certificates with an EC key in
+- **_PKCS#11_ module:** No module is bundled with the application and no module is used by default. With
+  [OpenSC](https://github.com/OpenSC/OpenSC/releases) for Windows (64-bit) installed in the default location, set
+  `connection.keystore.pkcs11.library.find` to `true` to use its module. To use a module installed elsewhere or from
+  the vendor of your card instead, set `connection.keystore.pkcs11.library` to the path of the module, written with
+  forward slashes. All certificates on the card are then listed, such as certificates with an EC key in
   other slots, and the application prompts for the PIN.
   ```
   connection.keystore.pkcs11.library=C:/Program Files/Vendor/pkcs11.dll
