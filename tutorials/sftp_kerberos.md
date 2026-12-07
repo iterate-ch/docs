@@ -115,12 +115,14 @@ Omit the `[realms]` section and add `dns_lookup_kdc = true` to `[libdefaults]` t
 
 The following [hidden configuration options](hidden_properties.md) can be set for all connections or for a single bookmark.
 
-| Option                                    | Description                                                                                                                                                                                          |
-|-------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `ssh.authentication.gssapi.enable`        | Set to `false` to disable Kerberos authentication. Defaults to `true`.                                                                                                                               |
-| `ssh.authentication.gssapi.ticketcache`   | Path to a credentials cache file to read the ticket from instead of the default cache. Obtain a ticket written to the file with `kinit -c /path/to/file user@EXAMPLE.COM`.                           |
-| `ssh.authentication.gssapi.realm`         | Realm of the server for a single bookmark. Refer to [Kerberos Realm of the Server](#kerberos-realm-of-the-server).                                                                 |
-| `ssh.authentication.gssapi.mit`           | Windows only. Set to `false` to not copy the ticket from the credentials cache of MIT Kerberos for Windows. Defaults to `true`. Has no effect when MIT Kerberos for Windows is not installed.        |
+| Option                                         | Description                                                                                                                                                                                                                  |
+|------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `ssh.authentication.gssapi.enable`             | Set to `false` to disable Kerberos authentication. Defaults to `true`.                                                                                                                                                       |
+| `ssh.authentication.gssapi.ticketcache`        | Path to a credentials cache file to read the ticket from instead of the default cache. Obtain a ticket written to the file with `kinit -c /path/to/file user@EXAMPLE.COM`.                                                   |
+| `ssh.authentication.gssapi.realm`              | Realm of the server for a single bookmark. Refer to [Kerberos Realm of the Server](#kerberos-realm-of-the-server).                                                                                                           |
+| `ssh.authentication.gssapi.mit`                | Windows only. Set to `false` to not copy the ticket from the credentials cache of MIT Kerberos for Windows. Defaults to `true`. Has no effect when MIT Kerberos for Windows is not installed.                                |
+| `ssh.authentication.gssapi.mit.directory`      | Windows only. Folder containing `klist.exe` and `kcpytkt.exe` of MIT Kerberos for Windows. Defaults to `MIT\Kerberos\bin` in _Program Files_ when installed. Only read from the application settings, never from a bookmark. |
+| `ssh.authentication.gssapi.mit.directory.find` | Windows only. Set to `false` to not look up MIT Kerberos for Windows in _Program Files_. Defaults to `true`.                                                                                                                 |
 
 Example to disable Kerberos authentication for Cyberduck on macOS.
 ```
