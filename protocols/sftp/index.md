@@ -159,7 +159,14 @@ The module `/usr/lib/ssh-keychain.dylib` included with macOS for smartcards pair
 ::::
 ::::{group-tab} Windows
 
-No module is bundled with the application and no module is used by default. Install [OpenSC](https://github.com/OpenSC/OpenSC/releases) for Windows (64-bit) and set the [hidden configuration option](../../tutorials/hidden_properties.md) `connection.keystore.pkcs11.library.find` to `true` to use the module `opensc-pkcs11.dll` from the default installation folder `C:\Program Files\OpenSC Project\OpenSC\pkcs11`.
+No module is bundled with the application and no module is used by default. Install [OpenSC](https://github.com/OpenSC/OpenSC/releases) for Windows (64-bit) and refer to the module with the [`PKCS11Provider`](#configuration-file) directive in `~/.ssh/config`. Write the path with forward slashes.
+
+```
+Host *
+    PKCS11Provider C:/Program Files/OpenSC Project/OpenSC/pkcs11/opensc-pkcs11.dll
+```
+
+Alternatively set the [hidden configuration option](../../tutorials/hidden_properties.md) `connection.keystore.pkcs11.library.find` to `true` to use the module `opensc-pkcs11.dll` from the default installation folder `C:\Program Files\OpenSC Project\OpenSC\pkcs11` for all connections. This option also enables the module to read a [client certificate](../webdav/index.md#client-certificate-on-smartcard) from the smartcard.
 
 ```
 connection.keystore.pkcs11.library.find=true
