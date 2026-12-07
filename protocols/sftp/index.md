@@ -258,7 +258,7 @@ Authentication with the method `gssapi-with-mic` using a _Kerberos_ ticket obtai
 
 The Kerberos configuration is read from the default location such as `/etc/krb5.conf`. Without a configuration, the realm of the server is assumed to be the realm of your ticket and the KDC is looked up from DNS. On Windows, the ticket is read from [MIT Kerberos for Windows](https://web.mit.edu/kerberos/dist/) when installed. Disable Kerberos authentication with the [hidden configuration option](../../tutorials/hidden_properties.md) `ssh.authentication.gssapi.enable` set to `false`.
 
-Set the realm of the server in _Kerberos Realm_ of the [bookmark](../../cyberduck/bookmarks.md#bookmark-options) when the server belongs to a different realm than your ticket.
+Map the hostname to the [realm of the server](../../tutorials/sftp_kerberos.md#kerberos-realm-of-the-server) in the Kerberos configuration when the server belongs to a different realm than your ticket.
 
 :::{admonition} Tutorial
 :class: tip
