@@ -927,8 +927,7 @@ to [Website Configuration Endpoint Distributions with CloudFront CDN](../../prot
 
 ### Modification Date
 
-The modification date retention is only supported using the {download}
-`S3 (Timestamps) profile<https://profiles.cyberduck.io/S3%20(Timestamps).cyberduckprofile>`. When using this connection
+The modification date retention is only supported using the {download}`S3 (Timestamps) profile<https://profiles.cyberduck.io/S3%20(Timestamps).cyberduckprofile>`. When using this connection
 profile, the modification and creation dates get written into the metadata in form of `x-amz-meta-Mtime` and
 `x-amz-meta-Btime` for files uploaded to S3. .
 
