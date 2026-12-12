@@ -14,7 +14,7 @@ Authentication with Kerberos is attempted after public key authentication and be
 
 - The server running OpenSSH is configured with `GSSAPIAuthentication yes` in `sshd_config` and has a keytab with the service principal `host/server.example.com@EXAMPLE.COM` for its fully qualified hostname. Refer to your administrator.
 - Your principal such as `user@EXAMPLE.COM` is allowed to log in to the account on the server. By default the principal `user@EXAMPLE.COM` maps to the account `user`. Additional principals are listed in `~/.k5login` of the account on the server.
-- The Key Distribution Center (KDC) of the realm of the server is found in the [Kerberos configuration](#kerberos-configuration) or can be looked up in DNS. The realm of the server is determined from the Kerberos configuration, the [realm in the bookmark](#kerberos-realm-per-bookmark) or else is assumed to be the realm of your ticket.
+- The Key Distribution Center (KDC) of the realm of the server is found in the [Kerberos configuration](#kerberos-configuration) or can be looked up in DNS. The [realm of the server](#kerberos-realm-of-the-server) is determined from the Kerberos configuration or else is assumed to be the realm of your ticket.
 - On Windows, [MIT Kerberos for Windows](https://web.mit.edu/kerberos/dist/) is installed to obtain the ticket.
 
 ## Setup
@@ -49,16 +49,14 @@ Authentication with Kerberos is attempted after public key authentication and be
    The hostname must match the service principal in the keytab of the server. Connecting using an IP address or a short hostname may fail when it cannot be resolved to the fully qualified name.
    :::
 
-5. Optionally enter the realm such as `EXAMPLE.COM` in _Kerberos Realm_ in the _More Options_ tab of the bookmark when the server belongs to a [different realm](#kerberos-realm-per-bookmark) than your ticket.
-
-6. Connect to the server. No prompt is displayed when the ticket is accepted.
+5. Connect to the server. No prompt is displayed when the ticket is accepted.
 
 ::::
 ::::{group-tab} Windows
 
-The ticket of _MIT Kerberos for Windows_ is kept in memory by its credentials cache server and cannot be read directly. When MIT Kerberos for Windows is installed, the ticket granting ticket is copied to a temporary credentials cache file for the login using the `klist.exe` and `kcpytkt.exe` tools of MIT Kerberos for Windows. The temporary file is deleted afterwards.
+The ticket of _MIT Kerberos for Windows_ is kept in memory by its credentials cache server and cannot be read directly. When MIT Kerberos for Windows is installed, the ticket granting ticket is copied to a temporary credentials cache file for the login using the `klist.exe` and `kcpytkt.exe` tools of MIT Kerberos for Windows. The temporary file is deleted afterwards. The configuration `krb5.ini` of MIT Kerberos for Windows in `%ProgramData%\MIT\Kerberos5` is not read.
 
-1. Install [MIT Kerberos for Windows](https://web.mit.edu/kerberos/dist/) in the default location. The tools are only looked up in `MIT\Kerberos\bin` of the _Program Files_ folders `%ProgramW6432%`, `%ProgramFiles%` and `%ProgramFiles(x86)%`.
+1. Install [MIT Kerberos for Windows](https://web.mit.edu/kerberos/dist/) in the default location. The tools are looked up in `MIT\Kerberos\bin` of the _Program Files_ folders `%ProgramW6432%`, `%ProgramFiles%` and `%ProgramFiles(x86)%`. For an installation in a different folder, set the [hidden configuration option](hidden_properties.md) `ssh.authentication.gssapi.mit.directory` to the folder containing `klist.exe` and `kcpytkt.exe`.
 
 2. Obtain a ticket for your principal with _MIT Kerberos Ticket Manager_ or from the command line. Enter the password of your Kerberos account when prompted.
    ```
@@ -76,24 +74,20 @@ The ticket of _MIT Kerberos for Windows_ is kept in memory by its credentials ca
    The hostname must match the service principal in the keytab of the server. Connecting using an IP address or a short hostname may fail when it cannot be resolved to the fully qualified name.
    :::
 
-5. Optionally enter the realm such as `EXAMPLE.COM` in _Kerberos Realm_ when the server belongs to a [different realm](#kerberos-realm-per-bookmark) than your ticket. The configuration `krb5.ini` of MIT Kerberos for Windows in `%ProgramData%\MIT\Kerberos5` is not read.
-
-6. Connect to the server. No prompt is displayed when the ticket is accepted.
+5. Connect to the server. No prompt is displayed when the ticket is accepted.
 
 ::::
 :::::
 
-## Kerberos Realm per Bookmark
+## Kerberos Realm of the Server
 
 The service principal of the server such as `host/server.example.com@EXAMPLE.COM` is composed from the hostname and the realm of the server. The realm is determined in the following order.
 
-1. The realm set in _Kerberos Realm_ of the [bookmark](../cyberduck/bookmarks.md#bookmark-options). The field is found in the _More Options_ tab on macOS.
+1. The realm set for the bookmark with the property `ssh.authentication.gssapi.realm`.
 2. The realm the hostname is mapped to in `[domain_realm]` or else the `default_realm` of the [Kerberos configuration](#kerberos-configuration).
 3. The realm of your ticket such as `EXAMPLE.COM` for the principal `user@EXAMPLE.COM`.
 
-Set the realm in the bookmark when the server belongs to a different realm than your ticket and no Kerberos configuration maps the hostname to it. The KDC of the realm is looked up in `[realms]` of the Kerberos configuration or from DNS SRV records. The realm only applies to this connection and the Kerberos configuration is not changed.
-
-The realm is saved in the bookmark as the property `ssh.authentication.gssapi.realm` and can also be set in a [`.duck` bookmark file](hidden_properties.md#in-duck-bookmark-files).
+Map the hostname to the realm in `[domain_realm]` of the [Kerberos configuration](#kerberos-configuration) when the server belongs to a different realm than your ticket. Alternatively set the realm for a single bookmark with the property `ssh.authentication.gssapi.realm` in a [`.duck` bookmark file](hidden_properties.md#in-duck-bookmark-files) or in a [connection profile](#connection-profiles). The KDC of the realm is looked up in `[realms]` of the Kerberos configuration or from DNS SRV records. The realm only applies to this connection and the Kerberos configuration is not changed.
 
 ## Kerberos Configuration
 
@@ -121,12 +115,14 @@ Omit the `[realms]` section and add `dns_lookup_kdc = true` to `[libdefaults]` t
 
 The following [hidden configuration options](hidden_properties.md) can be set for all connections or for a single bookmark.
 
-| Option                                    | Description                                                                                                                                                                                          |
-|-------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `ssh.authentication.gssapi.enable`        | Set to `false` to disable Kerberos authentication. Defaults to `true`.                                                                                                                               |
-| `ssh.authentication.gssapi.ticketcache`   | Path to a credentials cache file to read the ticket from instead of the default cache. Obtain a ticket written to the file with `kinit -c /path/to/file user@EXAMPLE.COM`.                           |
-| `ssh.authentication.gssapi.realm`         | Realm of the server set with _Kerberos Realm_ in the bookmark. Refer to [Kerberos Realm per Bookmark](#kerberos-realm-per-bookmark).                                                                 |
-| `ssh.authentication.gssapi.mit`           | Windows only. Set to `false` to not copy the ticket from the credentials cache of MIT Kerberos for Windows. Defaults to `true`. Has no effect when MIT Kerberos for Windows is not installed.        |
+| Option                                         | Description                                                                                                                                                                                                                  |
+|------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `ssh.authentication.gssapi.enable`             | Set to `false` to disable Kerberos authentication. Defaults to `true`.                                                                                                                                                       |
+| `ssh.authentication.gssapi.ticketcache`        | Path to a credentials cache file to read the ticket from instead of the default cache. Obtain a ticket written to the file with `kinit -c /path/to/file user@EXAMPLE.COM`.                                                   |
+| `ssh.authentication.gssapi.realm`              | Realm of the server for a single bookmark. Refer to [Kerberos Realm of the Server](#kerberos-realm-of-the-server).                                                                                                           |
+| `ssh.authentication.gssapi.mit`                | Windows only. Set to `false` to not copy the ticket from the credentials cache of MIT Kerberos for Windows. Defaults to `true`. Has no effect when MIT Kerberos for Windows is not installed.                                |
+| `ssh.authentication.gssapi.mit.directory`      | Windows only. Folder containing `klist.exe` and `kcpytkt.exe` of MIT Kerberos for Windows. Defaults to `MIT\Kerberos\bin` in _Program Files_ when installed. Only read from the application settings, never from a bookmark. |
+| `ssh.authentication.gssapi.mit.directory.find` | Windows only. Set to `false` to not look up MIT Kerberos for Windows in _Program Files_. Defaults to `true`.                                                                                                                 |
 
 Example to disable Kerberos authentication for Cyberduck on macOS.
 ```
@@ -135,7 +131,7 @@ defaults write ch.sudo.cyberduck ssh.authentication.gssapi.enable false
 
 ## Connection Profiles
 
-The _Kerberos Realm_ field is shown in the bookmark for SFTP connections. Hide it for a [connection profile](../protocols/profiles/index.md) based on SFTP by setting `Kerberos Configurable` to `false`.
+There is no field to enter the realm in the bookmark for SFTP connections by default. Show the _Kerberos Realm_ field in the bookmark for a [connection profile](../protocols/profiles/index.md) based on SFTP by setting `Kerberos Configurable` to `true`. The field is found in the _More Options_ tab on macOS. Alternatively set the realm for all bookmarks using the connection profile with the property `ssh.authentication.gssapi.realm` in `Properties`.
 
 ## Require Public Key and Kerberos Authentication
 
@@ -156,7 +152,7 @@ Authentication fails when the clock of your computer differs by more than five m
 :::
 
 :::{warning}
-On Windows, when you are prompted for a password, verify `klist.exe` of MIT Kerberos for Windows lists a ticket granting ticket `krbtgt/EXAMPLE.COM@EXAMPLE.COM` for your realm. MIT Kerberos for Windows installed in a folder other than `MIT\Kerberos\bin` in _Program Files_ is not found.
+On Windows, when you are prompted for a password, verify `klist.exe` of MIT Kerberos for Windows lists a ticket granting ticket `krbtgt/EXAMPLE.COM@EXAMPLE.COM` for your realm. MIT Kerberos for Windows installed in a folder other than `MIT\Kerberos\bin` in _Program Files_ is only found with the hidden configuration option `ssh.authentication.gssapi.mit.directory` set.
 :::
 
 :::{note}
