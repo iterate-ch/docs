@@ -4,6 +4,7 @@ Third-Party Providers
 :::{toctree}
 :hidden:
 :titlesonly:
+pethost
 sftptogo
 :::
 
