@@ -48,6 +48,22 @@ If the *Transfers* window is closed, progress is also visible in the application
 
 ::::
 
+## Transfer Files While Listing Folders
+
+:::{important}
+Cyberduck [9.7](https://cyberduck.io/changelog/) or later required
+:::
+
+When transferring folders, files are transferred while folders are still being listed. Only the selected files and folders are prepared before the transfer starts. Each file found while listing a folder is transferred right away, and each subfolder is created and then listed on its own. Files are transferred before more folders are listed, starting with the shallowest folders. This avoids a long wait in the *Prepare…* status for folders with many files.
+
+The total size of the transfer grows as more files are found. Until all folders are listed, the progress bar is indeterminate and no percentage or remaining time is shown.
+
+The option is enabled by default for downloads and disabled by default for uploads. Toggle it with *Transfer files while listing folders* in the *Downloads* and *Uploads* sections of *Preferences → Transfers → General*.
+
+:::{note}
+[Synchronize](sync.md) and [copy](copy.md) transfers always list all folders before transferring files, as they need to compare all files first.
+:::
+
 ## Bandwidth
 
 Limit the maximum bandwidth that is allowed for transfers. Useful when you don't want transfers to take all the bandwidth available on your internet connection that would slow down other connections. 
@@ -191,7 +207,15 @@ Manage the behavior of the *Transfer* Window during active transfers and decide 
 
 Downloads can be performed in segments to increase the download speed. Segmented downloads requires server sided support for concurrent connections as the parts will be downloaded simultaneously. Once all segments are downloaded the parts will be merged to the actual file. Note that only the actual file is usable.
 
+Choose *Transfer files while listing folders* to start downloading files before all folders are listed. Enabled by default. See [Transfer Files While Listing Folders](#transfer-files-while-listing-folders).
+
 Additionally, you can choose the default directory to save the downloads to and decide if you always want to open the files after the download is finished.
+
+### Transfers → General → Uploads
+
+Choose *Upload with temporary filename* to upload files with a temporary name and rename them once the upload is complete. See [Upload with temporary filename](upload.md#transfers--general--uploads--upload-with-temporary-filename).
+
+Choose *Transfer files while listing folders* to start uploading files before all folders are listed. Disabled by default. See [Transfer Files While Listing Folders](#transfer-files-while-listing-folders).
 
 ### Transfers → Permissions → Downloads
 
