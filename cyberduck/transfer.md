@@ -54,11 +54,13 @@ If the *Transfers* window is closed, progress is also visible in the application
 Cyberduck [9.7](https://cyberduck.io/changelog/) or later required
 :::
 
-When enabled, files in folders are transferred while folders are still being listed. Only the selected files and folders are prepared before the transfer starts. Each file found while listing a folder is transferred right away, and each subfolder is created and then listed on its own. Files are transferred before more folders are listed, starting with the shallowest folders. This avoids a long wait in the *Prepare…* status for folders with many files. The total time of the transfer stays about the same, as the same folders are listed and the same files are transferred using the same connections.
+When transferring folders, files are transferred while folders are still being listed. Only the selected files and folders are prepared before the transfer starts. Each file found while listing a folder is transferred right away, and each subfolder is created and then listed on its own. This avoids a long wait in the *Prepare…* status for folders with many files.
+
+Folders are listed on separate connections so that listing runs ahead of the files being transferred. A share of 20% of the [connections](#connections) is used for listing, with at least one connection to list folders and two connections to transfer files. With the default of 5 connections, 4 connections transfer files and 1 connection lists folders. For folders with many small files, increasing the number of connections lists folders and transfers files faster.
 
 The total size of the transfer grows as more files are found. Until all folders are listed, the progress bar is indeterminate and no percentage or remaining time is shown.
 
-The option is disabled by default for both downloads and uploads. Enable it with *Transfer files while listing folders* in the *Downloads* and *Uploads* sections of *Preferences → Transfers → General*.
+The option is enabled by default for downloads and disabled by default for uploads. Toggle it with *Transfer files while listing folders* in the *Downloads* and *Uploads* sections of *Preferences → Transfers → General*.
 
 :::{note}
 [Synchronize](sync.md) and [copy](copy.md) transfers always list all folders before transferring files, as they need to compare all files first.
@@ -207,7 +209,7 @@ Manage the behavior of the *Transfer* Window during active transfers and decide 
 
 Downloads can be performed in segments to increase the download speed. Segmented downloads requires server sided support for concurrent connections as the parts will be downloaded simultaneously. Once all segments are downloaded the parts will be merged to the actual file. Note that only the actual file is usable.
 
-Choose *Transfer files while listing folders* to start downloading files before all folders are listed. Disabled by default. See [Transfer Files While Listing Folders](#transfer-files-while-listing-folders).
+Choose *Transfer files while listing folders* to start downloading files before all folders are listed. Enabled by default. See [Transfer Files While Listing Folders](#transfer-files-while-listing-folders).
 
 Additionally, you can choose the default directory to save the downloads to and decide if you always want to open the files after the download is finished.
 
@@ -253,6 +255,14 @@ A [hidden configuration option](../tutorials/hidden_properties.md). Add a badge 
 
 ```
 queue.dock.badge=true
+```
+
+### Connections to List Folders
+
+A [hidden configuration option](../tutorials/hidden_properties.md). Share of connections used to list folders when [transferring files while listing folders](#transfer-files-while-listing-folders). Set to `0` to list folders using the same connections as transfers.
+
+```
+queue.connections.list.ratio=0.2
 ```
 
 ### Prioritize Files in Transfers
