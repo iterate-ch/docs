@@ -160,3 +160,15 @@ html.dark .cd-navbar, html[data-color-mode="dark"] .cd-navbar { background: #2a2
   .cd-dropdown ul { position: static; width: 100%; box-shadow: none; margin-top: 6px; }
   .cd-dropdown li a { text-align: center; }
 }
+
+/* Links like cyberduck.io (Bootstrap): blue, no underline */
+.yue a {
+  color: #337ab7;
+  font-weight: normal;
+  text-decoration: none;
+}
+.yue a:hover, .yue a:focus {
+  color: #2c2c2c;
+  text-decoration: none;
+}
+html.dark .yue a:hover, html.dark .yue a:focus { color: #fff; }
