@@ -109,14 +109,13 @@ html[data-accent-color='blue'] {
 .cd-dropdown li a:hover { background: #f5f5f5; }
 .cd-dropdown li.divider { height: 1px; margin: 9px 0; background: #e5e5e5; }
 
-.cd-products { background: #ffd54f; border-bottom: 2px solid #ccc; }
+/* Product bar background and pillows come from section#products .label-default in custom.css of cyberduck.io */
 .cd-products .cd-container { padding-top: 10px; padding-bottom: 10px; }
 .cd-products a { text-decoration: none; }
-.cd-label { display: inline; background: #777; color: #fff; font-size: 13.5px; font-weight: 400; line-height: 1; padding: .2em .6em .3em; border-radius: .25em; white-space: nowrap; }
+.cd-label { font-size: 13.5px; white-space: nowrap; } /* set by Bootstrap on cyberduck.io, which the docs do not load */
 .cd-label img { display: inline-block; height: 16px; width: auto; max-width: none; margin: 0; vertical-align: middle; }
 .cd-products-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 .cd-product-links { display: block; } /* labels separated by whitespace like cyberduck.io */
-.cd-products a:hover .cd-label { background: #5e5e5e; }
 
 html.dark .cd-navbar, html[data-color-mode="dark"] .cd-navbar { background: #2a2a2a; }
 
