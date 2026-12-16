@@ -8,6 +8,9 @@ html:root {
   --sy-f-heading: -apple-system, "Droid Sans", sans-serif;
 }
 
+/* custom.css from cyberduck.io sets body text to #333, unreadable on the dark background of the left navigation */
+html.dark body, html[data-color-mode="dark"] body { color: var(--sy-c-text); }
+
 /* Shibuya sets .yue to 1rem, overriding the site's 18px body size */
 .yue {
   font-size: 18px;
