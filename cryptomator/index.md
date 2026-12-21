@@ -11,23 +11,44 @@ architecture/index
 :::{image} https://cryptomator.org/img/logo.svg
 :alt: Cryptomator
 :width: 128px
+:align: right
 :::
 
-Support for client-side encryption with [Cryptomator](https://cryptomator.org/) interoperable vaults to secure your data on any server or cloud storage.
+Cyberduck, Mountain Duck and Cyberduck CLI include support for client-side encryption with [Cryptomator](https://cryptomator.org/) interoperable vaults. Files are encrypted on your computer before they are uploaded, so your data is protected at rest on any server or cloud storage regardless of the provider's infrastructure.
 
 :::{image} _images/Browse_Cryptomator_Vault.gif
 :alt: Browse Cryptomator Vault
 :width: 600px
 :::
 
-The client-side encryption feature in Cyberduck and Mountain Duck is based on the excellent concepts and work of [Cryptomator](https://cryptomator.org/). Cryptomator is free and open-source software. Since Cyberduck is also open-source software anyone is able to audit the source code. That means no security by obscurity, no hidden backdoors from third parties, no need to trust anyone except yourself.
+Compared to other client-side encryption solutions, the Cryptomator based approach has a few crucial advantages:
 
-:::{tip}
-Compared to other client-side-encryption solutions, the Cryptomator based approach yields a few crucial advantages:
-- In addition to file content encryption, file and directory names are encrypted and directory structures obfuscated.
+- In addition to file contents, file and directory names are encrypted and directory structures obfuscated.
 - No online services, no subscriptions, no accounts.
 - No need to share your cloud storage provider credentials.
+- Vaults are interoperable with the [Cryptomator](https://cryptomator.org/) apps for desktop and mobile.
+
+Cryptomator and Cyberduck are free and open-source software. Anyone can audit the source code, so there is no security by obscurity, no hidden backdoors from third parties and no need to trust anyone except yourself. Refer to the [Encryption Security Architecture](architecture/index.md) for technical details.
+
+:::{tip}
+You do not need to have the Cryptomator desktop app installed to access vaults using Cyberduck or Mountain Duck.
 :::
+
+## Getting Started
+
+1. **[Create a vault](#create-new-vault)** in a folder on your server or cloud storage and choose a passphrase.
+2. **[Unlock the vault](#unlock-vault)** by opening its folder and entering the passphrase. Optionally [save the passphrase](#save-passphrase) in the keychain.
+3. **Add files** by uploading or [moving them into the unlocked vault](#moving-files-into-vault). Files are encrypted before they leave your computer.
+
+## Availability
+
+| Application | Usage |
+|---|---|
+| **[Cyberduck](../cyberduck/index.md)** | Browse multiple vaults in the [browser](#browser) window and transfer files from and to vaults. |
+| **[Mountain Duck](../mountainduck/index.md)** | Lock and unlock vaults from the context menu in Finder and File Explorer and work with decrypted files on the mounted volume. |
+| **[Cyberduck CLI](../cli/index.md#cryptomator)** | List, download and upload files in vaults from the command line using the `--vault` option. |
+
+Vaults stored on your computer, for example in a folder synchronized by a desktop client, can be opened as well. Refer to [Access Vaults on Local Disk](#access-vaults-on-local-disk).
 
 ## Vault Format
 

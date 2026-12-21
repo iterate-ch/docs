@@ -4,94 +4,86 @@ Tutorials
 :::{toctree}
 :hidden:
 :titlesonly:
-hidden_properties
-custom_oauth_client_id
 s3_identitycenter
 s3_iam_role_mfa
 s3_iam_getsessiontoken_bucketpolicy_mfa
 s3_microsoft_entra_oidc
 s3_google_oidc
-s3_presigned_url
-azure_entra_id_permissions
-owncloud_opencloud_oidc
 iam
-vault_localdisk
+s3_presigned_url
 sftp_publickeyauth
 sftp_publickeyauth_securitykey
 sftp_publickeyauth_pkcs11
 sftp_publickeyauth_1password
 sftp_publickeyauth_bitwarden
 sftp_publickeyauth_yubikey
-sftp_azure_blob_storage
 sftp_publickeyauth_pageant
 sftp_kerberos
+azure_entra_id_permissions
+sftp_azure_blob_storage
+custom_oauth_client_id
+owncloud_opencloud_oidc
+vault_localdisk
+hidden_properties
 cli_github_action
 :::
 
-Find detailed step-by-step instructions for setup, connecting and most common use-cases as well as tutorials for more complicated workarounds.
+Step-by-step instructions for setting up authentication with cloud providers and servers, configuring advanced options and automating file transfers with [Cyberduck](../cyberduck/index.md), [Mountain Duck](../mountainduck/index.md) and [Cyberduck CLI](../cli/index.md). For general information about connecting to a server or cloud storage, refer to [Protocols](../protocols/index.md).
 
-## [Setup a Custom OAuth Client ID for Google Drive & Google Cloud Storage](custom_oauth_client_id.md)
-Workaround to register your own Custom OAuth 2.0 Client ID for [Google Cloud Storage](../protocols/googlecloudstorage.md) and [Google Drive](../protocols/googledrive.md) and use it with a custom connection profile instead when encountering `This app is blocked` error when accessing Google Drive or Google Cloud Storage.
+## Amazon S3
 
-## [Add Hidden Configuration Options to Mountain Duck and Cyberduck](hidden_properties.md)
-Configure hidden preferences.
+Authenticate with single sign-on or multi-factor authentication and manage access to [S3](../protocols/s3/index.md) buckets.
 
-## [Connect to S3 authenticating with AWS IAM Identity Center](s3_identitycenter.md)
-Use AWS IAM Identity Center to authenticate with S3 using single sign-on.
+| Tutorial | Description |
+|---|---|
+| **[AWS IAM Identity Center](s3_identitycenter.md)** | Authenticate with single sign-on using AWS IAM Identity Center. |
+| **[Assume Role with MFA](s3_iam_role_mfa.md)** | Require multi-factor authentication by assuming an IAM role with the AWS Security Token Service (STS). |
+| **[Session Token with MFA](s3_iam_getsessiontoken_bucketpolicy_mfa.md)** | Connect to a bucket with a policy requiring MFA using temporary credentials from the AWS Security Token Service (STS). |
+| **[Microsoft Entra ID](s3_microsoft_entra_oidc.md)** | Authenticate with Microsoft Entra ID configured as an OpenID Connect (OIDC) identity provider in AWS IAM. |
+| **[Google](s3_google_oidc.md)** | Authenticate with Google configured as an OpenID Connect (OIDC) identity provider in AWS IAM. |
+| **[AWS Identity & Access Management (IAM)](iam.md)** | Create credentials with limited permissions for third parties accessing your S3 account. |
+| **[Pre-Signed URLs](s3_presigned_url.md)** | Share private objects with temporary links and choose when they expire. |
 
-## [Connect to S3 with assuming role requiring MFA input](s3_iam_role_mfa.md)
-Require user to use MFA when connecting to S3 by connecting with IAM role assumed with AWS Security Token Service (STS).
+## SFTP and SSH
 
-## [Connect to S3 with temporary session token and MFA input](s3_iam_role_mfa.md)
-Require user to use MFA when connecting to S3 bucket with policy requiring MFA by requesting temporary credentials obtained from IAM AWS Security Token Service (STS).
+Connect to an [SFTP](../protocols/sftp/index.md) server without a password using a private key, a hardware token or a Kerberos ticket.
 
-## [Authenticate with Microsoft Entra ID to connect to S3](s3_microsoft_entra_oidc.md)
-Use Microsoft Entra ID to authenticate with S3 by configuring as an OpenID Connect (OIDC) Identity Provider in AWS IAM.
+| Tutorial | Description |
+|---|---|
+| **[Public Key Authentication with OpenSSH](sftp_publickeyauth.md)** | Create a key pair and install the public key on the server using OpenSSH tools. Start here if you are new to public key authentication. |
+| **[FIDO2 Security Key](sftp_publickeyauth_securitykey.md)** | Use an `sk-*` key in the Secure Enclave unlocked with Touch ID or on a hardware token such as a YubiKey. |
+| **[PKCS#11 Smartcard](sftp_publickeyauth_pkcs11.md)** | Use a private key on a smartcard read with a PKCS#11 module such as OpenSC. |
+| **[1Password SSH Agent](sftp_publickeyauth_1password.md)** | Use an SSH private key saved in 1Password. |
+| **[Bitwarden SSH Agent](sftp_publickeyauth_bitwarden.md)** | Use an SSH private key saved in Bitwarden. |
+| **[YubiKey](sftp_publickeyauth_yubikey.md)** | Use an SSH private key stored on a YubiKey with _yubikey-agent_. |
+| **[Pageant](sftp_publickeyauth_pageant.md)** | Use an SSH private key loaded in Pageant from PuTTY. |
+| **[Kerberos](sftp_kerberos.md)** | Authenticate with a Kerberos ticket obtained with `kinit` using GSSAPI. |
 
-## [Authenticate with Google to connect to S3](s3_google_oidc.md)
-Use Google to authenticate with S3 by configuring as an OpenID Connect (OIDC) Identity Provider in AWS IAM.
+## Microsoft Azure
 
-## [Share Files from an S3 Bucket with Pre-Signed URLs](s3_presigned_url.md)
-Share private objects with temporary links, choose the expiry and use pre-signed URLs with S3-compatible providers besides AWS.
+| Tutorial | Description |
+|---|---|
+| **[Permissions for Microsoft Entra ID](azure_entra_id_permissions.md)** | Assign the Azure RBAC roles required to connect to [Azure Blob Storage](../protocols/azure.md) with Microsoft Entra ID, using the Azure CLI or the Azure portal. |
+| **[Azure Blob Storage with SFTP](sftp_azure_blob_storage.md)** | Connect using SFTP with a local user and a password or private key, or with an SSH certificate issued by Microsoft Entra ID. |
 
-## [Set Up Permissions for Microsoft Entra ID Authentication to Azure Blob Storage](azure_entra_id_permissions.md)
-Assign the Azure RBAC roles required to connect to [Azure Blob Storage](../protocols/azure.md) authenticating with Microsoft Entra ID, using the Azure CLI or the Azure portal.
+## OAuth and OpenID Connect
 
-## [Connect to ownCloud Infinite Scale & OpenCloud with OpenID Connect](owncloud_opencloud_oidc.md)
-Obtain the OAuth endpoints from the OpenID Connect discovery document of your ownCloud Infinite Scale or OpenCloud server and write a custom connection profile.
+Register your own OAuth client or identity provider in a custom [connection profile](../protocols/profiles/index.md).
 
-## [AWS Identity & Access Management (IAM)](iam.md)
-IAM allows you to create credentials for third parties accessing your S3 account with permission constraints.
+| Tutorial | Description |
+|---|---|
+| **[Custom OAuth Client ID for Google](custom_oauth_client_id.md)** | Register your own OAuth 2.0 client ID for [Google Drive](../protocols/googledrive.md) and [Google Cloud Storage](../protocols/googlecloudstorage.md), for example when access fails with a `This app is blocked` error. |
+| **[ownCloud Infinite Scale & OpenCloud](owncloud_opencloud_oidc.md)** | Find the OAuth endpoints of your server from its OpenID Connect discovery document and write a custom connection profile. |
 
-## [Access Vaults on Local Disk](vault_localdisk.md)
-Both [Cyberduck](../cyberduck/index.md) and [Mountain Duck](../mountainduck/index.md) support accessing vaults on your local disk.
+## Cryptomator
 
-## [Configure Public Key Authentication for SFTP](sftp_publickeyauth.md)
-Configure Public Key Authentication for SFTP using OpenSSH tools.
+| Tutorial | Description |
+|---|---|
+| **[Vaults on Local Disk](vault_localdisk.md)** | Open [Cryptomator](../cryptomator/index.md) vaults stored on your computer, including in folders synchronized by Dropbox, Google Drive or OneDrive. |
 
-### [Use a FIDO2 Security Key](sftp_publickeyauth_securitykey.md)
-Authenticate with a `sk-*` key in the Secure Enclave unlocked with Touch ID or on a hardware token such as a YubiKey.
+## Configuration and Automation
 
-### [Use a PKCS#11 Smartcard](sftp_publickeyauth_pkcs11.md)
-Authenticate with a private key kept on a smartcard read with a PKCS#11 module such as OpenSC.
-
-### [Configure 1Password SSH Agent](sftp_publickeyauth_1password.md)
-Authenticate with SSH private key saved in 1Password.
-
-### [Configure Bitwarden SSH Agent](sftp_publickeyauth_bitwarden.md)
-Authenticate with SSH private key saved in Bitwarden.
-
-### [Use YubiKey](sftp_publickeyauth_yubikey.md)
-Authenticate with SSH private key saved on YubiKey.
-
-## [Connect to Azure Blob Storage with SFTP](sftp_azure_blob_storage.md)
-Authenticate with a local user using a password or private key, or with an SSH certificate issued by Microsoft Entra ID.
-
-### [Configure Pageant](sftp_publickeyauth_pageant.md)
-Authenticate with SSH private key loaded in Pageant.
-
-## [Configure Kerberos Authentication for SFTP](sftp_kerberos.md)
-Authenticate with a Kerberos ticket obtained with `kinit` using GSSAPI.
-
-## [Use Cyberduck CLI GitHub Action](cli_github_action.md)
-Use Cyberduck CLI Docker Container in GitHub Actions
+| Tutorial | Description |
+|---|---|
+| **[Hidden Configuration Options](hidden_properties.md)** | Change settings in Cyberduck and Mountain Duck that are not available in _Preferences_. |
+| **[Cyberduck CLI GitHub Action](cli_github_action.md)** | Upload, download and list files from a GitHub Actions workflow using Cyberduck CLI in a Docker container. |

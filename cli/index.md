@@ -8,8 +8,55 @@ support
 ../tutorials/cli_github_action
 :::
 
-[Cyberduck with a command-line interface (CLI)](https://duck.sh/) is available for Mac, Windows & Linux. It is installed
-as `duck`.
+:::{image} https://cdn.cyberduck.io/img/cyberduck-icon-rect-128.png
+:alt: Cyberduck Application Icon
+:width: 128px
+:align: right
+:::
+
+[Cyberduck CLI](https://duck.sh/) is the command line interface for Cyberduck, available for macOS, Windows and Linux. It is installed as `duck` and supports the same [protocols](../protocols/index.md) and [connection profiles](../protocols/profiles/index.md) as Cyberduck and Mountain Duck. Use it to transfer and synchronize files from scripts, scheduled jobs or [continuous integration](#github-action) pipelines.
+
+## Getting Started
+
+1. **[Install](#installation)** `duck` using Homebrew, Chocolatey, a Linux package repository or the [Docker image](#docker-image).
+2. **List a directory** on a server. Enter the password when prompted or pass [credentials](#credentials) as options.
+
+   ```
+   duck --list sftp://user@example.net/~/
+   ```
+
+3. **Upload or download** files. A trailing `/` denotes a directory.
+
+   ```
+   duck --upload sftp://user@example.net/~/folder/ report.pdf
+   duck --download sftp://user@example.net/~/folder/report.pdf ~/Downloads/
+   ```
+
+Run `duck --help` to list all options and the supported protocols. Refer to [URI](#uri) for the URL format of each protocol.
+
+## Commands
+
+| Command | Description |
+|---|---|
+| [`--list`](#remote-directory-listing-with-list) | List the contents of a remote directory. Use `-L` for permissions and modification dates. |
+| [`--download`](#downloads-with-download) | Download files and folders. Supports [glob patterns](#glob-pattern-support-for-selecting-files-to-transfer). |
+| [`--upload`](#uploads-with-upload) | Upload files and folders. Supports glob patterns. |
+| [`--synchronize`](#synchronize-folders-with-synchronize) | Synchronize a local folder with a remote directory. |
+| [`--copy`](#copy-files-using-copy) | Copy files on the same server or between two servers. |
+| [`--move`](#rename-or-move-files-using-move) | Rename or move files. |
+| [`--delete`](#delete-files-using-delete) | Delete files and folders. |
+| [`--mkdir`, `--touch`](#create-folders-and-files-using-mkdir-and-touch) | Create a folder or an empty file. |
+| [`--edit`](#edit-with-edit) | Edit a remote file with a local editor and upload changes on save. |
+| [`--purge`](#purge-files-in-cdn-with-purge) | Invalidate files in a CloudFront or Akamai CDN distribution. |
+
+Combine commands with [generic options](#generic-options) such as `--retry`, `--throttle` and [`--parallel`](#multiple-transfer-connections-with-parallel) and with `--existing` to choose how to handle files that already exist. Use `--vault` to access [Cryptomator](#cryptomator) vaults.
+
+## More
+
+- **[Samples](#samples)** — Upload build artifacts from continuous integration, watch a folder for changes and transfer files matching a glob pattern.
+- **[GitHub Action](../tutorials/cli_github_action.md)** — Step-by-step tutorial to run Cyberduck CLI in GitHub workflows.
+- **[Preferences](#preferences)** — Override default settings with environment variables.
+- **[Support](support.md)** — Submit bug reports and collect debug log output.
 
 ## Installation
 

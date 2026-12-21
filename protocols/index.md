@@ -23,93 +23,74 @@ files.com
 dracoon
 irods
 spectra
+cdn/index
 :::
 
-All major server and cloud storage protocols are supported to connect to just about any server or cloud storage. Support for the listed protocols and [connection profiles](profiles/index.md) is available in [Cyberduck](../cyberduck/index.md), [Cyberduck CLI](../cli/index.md) and [Mountain Duck](../mountainduck/index.md).
+Connect to just about any server or cloud storage using all major file transfer protocols, object storage APIs and file sharing services. All protocols are available in [Cyberduck](../cyberduck/index.md), [Cyberduck CLI](../cli/index.md) and [Mountain Duck](../mountainduck/index.md).
 
-## [FTP](ftp.md)
+Choose the protocol when [opening a connection](../cyberduck/connection.md) or editing a [bookmark](../cyberduck/bookmarks.md). For many hosting and cloud storage providers, a [connection profile](profiles/index.md) with preconfigured settings is available from *Preferences → Profiles*.
 
-With support for secure TLS connections and custom origin [Amazon CloudFront (Content Delivery Network) distribution](../protocols/cdn/cloudfront) option.
+:::{tip}
+Not all features are available for every protocol. Refer to [Features](features.md) for an overview of support for modification dates, checksums, permissions, versioning, sharing and more by protocol.
+:::
 
-## [Amazon S3](s3/index.md)
+## File Transfer Protocols
 
-Transfer files to your S3 account and browse the S3 buckets and files in a hierarchical way. Supports Amazon Web Services (AWS) and many third party providers.
+Connect to your own server or web hosting account.
 
-- [S3 providers](s3/providers.md)
+| Protocol | Description |
+|---|---|
+| **[FTP](ftp.md)** | File Transfer Protocol with support for secure connections using [TLS (FTPS)](ftp.md#tls-connections-ftps). |
+| **[SFTP](sftp/index.md)** | SSH File Transfer Protocol with [public key authentication](../tutorials/sftp_publickeyauth.md), SSH agent support and [remote commands](sftp/index.md#remote-commands). Refer to [SFTP providers](sftp/providers.md). |
+| **[WebDAV](webdav/index.md)** | Connect to any WebDAV compliant server using HTTP or HTTPS, including mutual TLS with client certificates. Refer to [WebDAV providers](webdav/providers.md). |
+| **[SMB](smb.md)** | Server Message Block to access Windows file shares and network attached storage. |
 
-## [Google Cloud Storage](googlecloudstorage.md)
+## Object Storage
 
-Transfer files to your Google Storage account and browse files, manage ACLs and bucket configurations.
+Store and distribute files in buckets or containers with access control, metadata and lifecycle configuration.
 
-## [Backblaze B2](b2.md)
+| Protocol | Description |
+|---|---|
+| **[Amazon S3](s3/index.md)** | Amazon Web Services (AWS) and the growing number of [S3 compatible providers](s3/providers.md). Includes support for [storage classes](s3/index.md#storage-class), [server-side encryption](s3/index.md#server-side-encryption-sse) and authentication using [OpenID Connect (OIDC)](profiles/aws_oidc.md). |
+| **[Google Cloud Storage](googlecloudstorage.md)** | Manage buckets, ACLs, storage classes and access logging. |
+| **[Microsoft Azure](azure.md)** | Azure Blob Storage, including hierarchical namespaces with Azure Data Lake Storage Gen2. |
+| **[Backblaze B2](b2.md)** | B2 Cloud Storage with support for large file uploads and shared links. |
+| **[OpenStack Swift](openstack/index.md)** | OpenStack Object Storage deployments and [third-party providers](openstack/index.md#third-party-providers). |
+| **[Spectra BlackPearl](spectra.md)** | Spectra BlackPearl Deep Storage Gateway for tape and disk archives. |
 
-Backblaze B2 Cloud Storage is ¼ of the price of Amazon S3
+## Cloud Storage and File Sharing
 
-## [WebDAV](webdav/index.md)
+Access your files without syncing them to your computer. Use [Mountain Duck](../mountainduck/index.md) as an alternative to the desktop clients of these services.
 
-Connect to any WebDAV compliant server using both HTTP and HTTP/SSL and custom origin [Amazon CloudFront (Content Delivery Network) distribution](cdn/cloudfront.md) option.
+| Service | Description |
+|---|---|
+| **[Microsoft OneDrive](onedrive.md)** | OneDrive Personal and OneDrive for Business. |
+| **[Microsoft SharePoint](sharepoint.md)** | Document libraries in SharePoint Online and SharePoint Server. |
+| **[Google Drive](googledrive.md)** | My Drive and shared drives. |
+| **[Dropbox](dropbox.md)** | Dropbox with support to share and request files. |
+| **[Box](box.md)** | Box with multi-factor authentication using the Box API. |
+| **[Nextcloud & ownCloud](webdav/nextcloud.md)** | Self-hosted or managed Nextcloud and ownCloud with support for sharing and versions. |
+| **[DRACOON](dracoon.md)** | Enterprise file sharing from ISO 27001 certified data centers with end-to-end encryption. |
+| **[Files.com](files.com.md)** | Files.com REST API with two-factor authentication. |
 
-- [WebDAV providers](webdav/index.md#providers)
+## Research Data Management
 
-## [SSH/SFTP](sftp/index.md)
+| Protocol | Description |
+|---|---|
+| **[iRODS](irods.md)** | Integrated Rule-Oriented Data System used by research organizations and government agencies. |
 
-Advanced configuration for SSH connections using public key authentication and custom origin [Amazon CloudFront (Content Delivery Network) distribution](cdn/cloudfront.md) option.
+## Content Delivery Networks
 
-## [SMB](smb.md)
+Distribute files from edge locations all over the world. Configure [Amazon CloudFront](cdn/cloudfront.md) distributions for S3 buckets or with a custom origin for FTP, SFTP and WebDAV servers, and [Akamai](cdn/akamai.md) for Rackspace Cloud Files, from the [Info](../cyberduck/info.md#cdn-panel) window. Refer to [Content Delivery Networks](cdn/index.md).
 
-SMB (Server Message Block) is used to access Windows File Shares.
+## Connection Profiles
 
-## [OpenStack Object Storage](openstack/index.md)
-
-Connect to cloud storage providers using OpenStack Swift for the storage protocol. Includes support for [Rackspace Cloud Files](openstack/cloudfiles).
-
-- [OpenStack Providers](openstack/index.md#third-party-providers)
-
-## [Windows Azure](azure.md)
-
-Massively scalable object storage for unstructured data.
-
-## [Microsoft OneDrive](onedrive.md)
-
-Access OneDrive without syncing to your computer.
-
-## [Microsoft SharePoint](sharepoint.md)
-
-Connect to SharePoint Server and SharePoint Online.
-
-## [Google Drive](googledrive.md)
-
-Access all your documents and upload files of any type to use your Google Drive account for storage.
-
-## [Box](box.md)
-
-Simple, secure file sharing and collaboration from anywhere.
-
-## [Dropbox](dropbox.md)
-
-Access Dropbox without syncing to your computer.
-
-## [DRACOON](dracoon.md)
-
-A highly secure, platform-independent enterprise filesharing solution
-
-## [Files.com](files.com.md)
-
-Files.com is Smart Cloud Storage for modern teams
-
-## [iRODS](irods.md)
-
-The Integrated Rule-Oriented Data System (iRODS) is an open source data management software used by research organizations and government agencies worldwide.
-
-## [Spectra BlackPearl Deep Storage Gateway](spectra.md)
+[Connection profiles](profiles/index.md) are plugins with preconfigured settings for a hosting provider or a custom deployment, such as a non-default port, path or authentication method. You can [contribute](profiles/index.md#contributing-connection-profiles) a profile for your service.
 
 ## Local Disk
+
 Open a window to browse your local hard disk to drag files for download or upload to a remote server from within the application. You can browse [Cryptomator Vaults](../cryptomator/index.md#access-vaults-on-local-disk) stored on your computer.
 
 :::{warning}
 If folder contents are not shown, make sure to grant access from Mountain Duck in *System Settings → Privacy & Security → Files and Folders*.
 :::
-
-## Features
-
-Refer to [Features](features.md) for an overview of optional features such as modification date retention, versioning or sharing supported by each protocol.

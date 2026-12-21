@@ -1,4 +1,4 @@
-Cyberduck 
+Cyberduck
 ====
 
 :::{toctree}
@@ -20,65 +20,58 @@ support
 faq
 :::
 
-## Quick Reference Cheat Sheet
-
-Download the {download}`Cyberduck Quick Reference Cheat Sheet<_static/cheatsheet.pdf>` PDF.
-
-:::{image} _images/Cyberduck_Quick_Reference_Page_1.png
-:alt: Cyberduck Quick Reference Page 1
-:width: 700px
+:::{image} https://cdn.cyberduck.io/img/cyberduck-icon-rect-128.png
+:alt: Cyberduck Application Icon
+:width: 128px
+:align: right
 :::
 
-:::{image} _images/Cyberduck_Quick_Reference_Page_2.png
-:alt: Cyberduck Quick Reference Page 2
-:width: 700px
-:::
+Cyberduck is a libre server and cloud storage browser for macOS and Windows. Connect to FTP, SFTP, WebDAV, Amazon S3, OpenStack Swift, Backblaze B2, Microsoft Azure & OneDrive, Google Drive, Dropbox and [many more](../protocols/index.md) to browse remote files, transfer and synchronize folders, edit documents with your preferred editor and share files with others.
 
-## [Opening Connections](connection.md)
+Cyberduck is free software licensed under the GPL. Refer to the [FAQ](faq.md#is-cyberduck-free) for donations, registration keys and the Mac App Store version.
 
-FTP, SFTP, WebDAV, OpenStack Swift, Google Storage, Amazon S3, and many more protocols are supported. There are several options to open a [connection](connection.md) depending on the workflow.
+## Getting Started
 
-## [Browser](browser.md)
+1. **[Install](installation.md)** Cyberduck and check the [system requirements](installation.md#system-requirements).
+2. **[Open a connection](connection.md)** using the *Open Connection* toolbar button or [Quick Connect](connection.md#quick-connect) and choose the [protocol](../protocols/index.md) of your server or cloud storage provider.
+3. **[Save a bookmark](bookmarks.md#add-new-bookmark)** to store connection settings such as the path, port and transfer options for next time.
+4. **[Browse](browser.md)** the remote files and **[download](download.md)** or **[upload](upload.md)** files using drag and drop.
 
-[Browser](browser.md) remote files in a list or hierarchical outline view.
+## Connect to Servers and Cloud Storage
 
-- **[Info Window](info.md):** Edit access permissions and configure [CDN](../protocols/cdn/index.md) options
-- **QuickLook:** Preview files in the browser window
-- **Open Web URL:** Configuration steps to open HTTP URL of selected file
-- **[Create and expand ZIP/TAR Archives](../protocols/sftp/index.md#create-and-expand-zip-or-tar-archives)**
-- **[Send custom commands](../protocols/sftp/index.md#remote-commands):** Send commands to a server not available in the graphical user interface.
-- **[Activity](browser.md#activity):** The activity window shows a list of all pending background tasks.
+- **[Opening Connections](connection.md)** — Connect with the toolbar, [Quick Connect](connection.md#quick-connect), [History](connection.md#history), bookmark files in Finder and third-party applications. Troubleshoot [connection problems](connection.md#problems-connecting) and configure a [proxy](connection.md#proxy-configuration).
+- **[Bookmarks](bookmarks.md)** — Organize servers with [labels and groups](bookmarks.md#labels--groups), [import bookmarks](bookmarks.md#importing-bookmarks) from other applications and [share them](bookmarks.md#sharing-bookmarks-between-different-computers) between computers.
+- **[Spotlight](spotlight.md)** — Find and open bookmarks using Spotlight on macOS.
+- **[Connection Profiles](../protocols/profiles/index.md)** — Preconfigured settings for third-party providers and custom deployments.
 
-### [Edit Files](edit.md)
+## Work with Remote Files
 
-Editing files on the server using an [external editor](edit.md).
+- **[Browser](browser.md)** — Navigate folders in a [list or outline view](browser.md#list-and-outline-view) with tabs, [filter and search](browser.md#filter-and-search) and [rename, move, duplicate or delete](browser.md#working-with-files-and-folders) files. Follow background tasks in the [activity](browser.md#activity) window.
+- **[Edit Files](edit.md)** — Open remote files in an [external editor](edit.md#default-editor) of your choice and upload changes automatically when saving. Previous versions are kept for recovery.
+- **[Info Window](info.md)** — Edit [UNIX permissions](info.md#unix-permissions) and [access control lists](info.md#access-control-list-acl), set [metadata](info.md#metadata-http-headers), revert to [previous versions](info.md#versions) and configure [CDN distributions](info.md#cdn-panel).
+- **[Share Files](share.md)** — Create shared links, pre-signed or temporary URLs to grant others access to files. Refer to [Providers](share.md#providers) for the options available per protocol.
+- **[Cryptomator](cryptomator.md)** — Create and unlock [Cryptomator](../cryptomator/index.md) vaults for client-side encryption of data stored on any server or cloud storage.
 
-### [Share Files](share.md)
+## Transfer Files
 
-Share files with others using signed or temporary URLs.
+- **[File Transfers](transfer.md)** — [Resume](transfer.md#resume-and-reload) interrupted transfers, limit [bandwidth](transfer.md#bandwidth) and [parallel connections](transfer.md#connections) and choose how to handle [existing files](transfer.md#overwrite-prompt).
+- **[Download](download.md)** files and folders to your computer, optionally using [segmented downloads](download.md#segmented-downloads) for large files.
+- **[Upload](upload.md)** files and folders using drag and drop, copy & paste or the Services menu on macOS.
+- **[Synchronize](sync.md)** a local folder with a server by mirroring changes or only uploading or downloading files.
+- **[Copy](copy.md)** files and folders directly between two servers.
 
-## [Bookmarks](bookmarks.md)
+## Settings
 
-Create and edit [bookmarks](bookmarks.md) for your favorite servers.
+- **[Preferences](preferences.md)** — Configure defaults for the browser, transfers, editor and protocols and find [hidden configuration options](preferences.md#hidden-configuration-options).
+- **[Notifications](notifications.md)** — Choose which events such as completed transfers are shown in the system notification center.
 
-- [Spotlight](spotlight.md) support for bookmark files
+## Help and Troubleshooting
 
-## [File Transfers](transfer.md)
+- **[FAQ](faq.md)** — System requirements, [registration keys](faq.md#registration-keys), [snapshot and beta builds](faq.md#snapshot-and-beta-builds) and known [incompatibilities](faq.md#incompatibilities).
+- **[Support](support.md)** — Submit [bug reports and feature requests](support.md#get-support) and collect [log files](support.md#logging-output) and [crash reports](support.md#crash-reports).
 
-- **[General](transfer.md)** information about transfers. 
-- **[Download](download.md)** files and folders to your computer.
-- **[Upload](upload.md)** files and folders to a server.
-- **[Synchronize](sync.md)** folders between your computer and a server.
-- **[Copy](copy.md)** files and folders between servers.
+## See Also
 
-## [Cryptomator](cryptomator.md)
-
-Support for client-side encryption with Cryptomator interoperable vaults.
-
-## [Notifications](notifications.md)
-
-- [Notifications](notifications.md) configuration
-
-## [Preferences](preferences.md)
-
-- Settings available in the [Preferences](preferences.md) window.
+- **[Mountain Duck](../mountainduck/index.md)** — Mount server and cloud storage as a disk in Finder on macOS and File Explorer on Windows.
+- **[Cyberduck CLI](../cli/index.md)** — Command line interface for macOS, Windows and Linux with the same protocol support for scripting and automation.
+- **[Supported Protocols](../protocols/index.md)** — Connection details and provider specific notes for all protocols, with a [feature comparison](../protocols/features.md).
