@@ -56,7 +56,6 @@ Not all features are available for every protocol. Features depend on the capabi
 - **Multipart Upload**: Upload large files in multiple segments in parallel.
 - **Server-Side Checksum Verification**: The checksum of the file is calculated prior to the upload and sent with the request for the server to verify the integrity of the file received.
 - **Client-Side Checksum Verification**: The checksum of the file is calculated while uploading and compared with the checksum returned by the server when the upload is complete.
-- **Transfer Acceleration**: Use [Amazon S3 Transfer Acceleration](s3/index.md#transfer-acceleration) for uploads and downloads.
 
 :::{admonition} Mountain Duck
 :class: attention
@@ -64,29 +63,29 @@ Not all features are available for every protocol. Features depend on the capabi
 Protocols with limited support for modification dates only allow to set the modification for new files uploaded but not changing it later.
 :::
 
-| Protocol | Modification Date | Resume Download | Multipart Upload | Server-Side Checksum Verification | Client-Side Checksum Verification | Transfer Acceleration |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|
-| [Local Disk](index.md#local-disk) | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ |
-| [SFTP](sftp/index.md) | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ |
-| [FTP](ftp.md) | ☑️ | ☑️ | ❌ | ❌ | ❌ | ❌ |
-| [SMB](smb.md) | ☑️ | ✅ | ❌ | ❌ | ❌ | ❌ |
-| [WebDAV](webdav/index.md) | ☑️ | ✅ | ❌ | ❌ | ❌ | ❌ |
-| [Nextcloud](webdav/nextcloud.md) | ☑️ | ✅ | ☑️ | ✅ | ❌ | ❌ |
-| [ownCloud & OpenCloud](webdav/nextcloud.md) | ☑️ | ✅ | ☑️ | ☑️ | ❌ | ❌ |
-| [Amazon S3](s3/index.md) | ☑️ | ✅ | ✅ | ☑️ | ☑️ | ☑️ |
-| [Google Cloud Storage](googlecloudstorage.md) | ✅ | ✅ | ❌ | ❌ | ✅ | ❌ |
-| [OpenStack Swift](openstack/index.md) | ❌ | ✅ | ✅ | ☑️ | ☑️ | ❌ |
-| [Windows Azure](azure.md) | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ |
-| [Backblaze B2](b2.md) | ☑️ | ✅ | ✅ | ✅ | ✅ | ❌ |
-| [Dropbox](dropbox.md) | ☑️ | ✅ | ❌ | ❌ | ✅ | ❌ |
-| [Google Drive](googledrive.md) | ✅ | ✅ | ❌ | ❌ | ✅ | ❌ |
-| [Microsoft OneDrive](onedrive.md) | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ |
-| [Microsoft SharePoint](sharepoint.md) | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ |
-| [Box](box.md) | ☑️ | ✅ | ✅ | ✅ | ✅ | ❌ |
-| [Files.com](files.com.md) | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
-| [DRACOON](dracoon.md) | ✅ | ☑️ | ✅ | ❌ | ❌ | ❌ |
-| [iRODS](irods.md) | ✅ | ✅ | ❌ | ✅ | ❌ | ❌ |
-| [Spectra BlackPearl](spectra.md) | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ |
+| Protocol | Modification Date | Resume Download | Multipart Upload | Server-Side Checksum Verification | Client-Side Checksum Verification |
+|---|:---:|:---:|:---:|:---:|:---:|
+| [Local Disk](index.md#local-disk) | ✅ | ✅ | ❌ | ❌ | ❌ |
+| [SFTP](sftp/index.md) | ✅ | ✅ | ❌ | ❌ | ❌ |
+| [FTP](ftp.md) | ☑️ | ☑️ | ❌ | ❌ | ❌ |
+| [SMB](smb.md) | ☑️ | ✅ | ❌ | ❌ | ❌ |
+| [WebDAV](webdav/index.md) | ☑️ | ✅ | ❌ | ❌ | ❌ |
+| [Nextcloud](webdav/nextcloud.md) | ☑️ | ✅ | ☑️ | ✅ | ❌ |
+| [ownCloud & OpenCloud](webdav/nextcloud.md) | ☑️ | ✅ | ☑️ | ☑️ | ❌ |
+| [Amazon S3](s3/index.md) | ☑️ | ✅ | ✅ | ☑️ | ☑️ |
+| [Google Cloud Storage](googlecloudstorage.md) | ✅ | ✅ | ❌ | ❌ | ✅ |
+| [OpenStack Swift](openstack/index.md) | ❌ | ✅ | ✅ | ☑️ | ☑️ |
+| [Windows Azure](azure.md) | ❌ | ✅ | ❌ | ✅ | ❌ |
+| [Backblaze B2](b2.md) | ☑️ | ✅ | ✅ | ✅ | ✅ |
+| [Dropbox](dropbox.md) | ☑️ | ✅ | ❌ | ❌ | ✅ |
+| [Google Drive](googledrive.md) | ✅ | ✅ | ❌ | ❌ | ✅ |
+| [Microsoft OneDrive](onedrive.md) | ✅ | ✅ | ❌ | ❌ | ❌ |
+| [Microsoft SharePoint](sharepoint.md) | ✅ | ✅ | ❌ | ❌ | ❌ |
+| [Box](box.md) | ☑️ | ✅ | ✅ | ✅ | ✅ |
+| [Files.com](files.com.md) | ✅ | ✅ | ✅ | ❌ | ❌ |
+| [DRACOON](dracoon.md) | ✅ | ☑️ | ✅ | ❌ | ❌ |
+| [iRODS](irods.md) | ✅ | ✅ | ❌ | ✅ | ❌ |
+| [Spectra BlackPearl](spectra.md) | ❌ | ❌ | ❌ | ✅ | ❌ |
 
 :::{admonition} Limited Support
 :class: attention
@@ -97,7 +96,6 @@ Protocols with limited support for modification dates only allow to set the modi
 - **Nextcloud**: *Multipart Upload* requires chunked upload capability enabled on the server.
 - **ownCloud & OpenCloud**: *Multipart Upload* requires support for resumable uploads (TUS) on the server such as with ownCloud Infinite Scale and OpenCloud. *Server-Side Checksum Verification* for resumable uploads requires the checksum extension supported by the server.
 - **Amazon S3**, **OpenStack Swift**: *Server-Side Checksum Verification* and *Client-Side Checksum Verification* are not supported for multipart uploads of large files.
-- **Amazon S3**: *Transfer Acceleration* is only available for Amazon Web Services (AWS) S3.
 - **DRACOON**: *Resume Download* is not supported in encrypted data rooms.
 :::
 
