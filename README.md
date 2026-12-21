@@ -6,19 +6,30 @@ Libre file transfer client for macOS and Windows. Command line interface (CLI) f
 
 ## Prerequisites
 
-- Python
+- Python 3
 - make
-- `pip install sphinx`
-- `pip install -r requirements.txt`
 
+## Setup
+
+Create a virtual environment and install the dependencies into it:
+
+```
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+On Windows, activate the virtual environment with `.venv\Scripts\activate` instead.
 
 ## Building
 
-Build the documentation by running
+With the virtual environment activated, build the documentation by running
 
 ```
 make html
 ```
+
+Run `deactivate` to leave the virtual environment. In a new shell, activate it again with `source .venv/bin/activate` before building.
 
 Output can be found in `_build/html`.
 
