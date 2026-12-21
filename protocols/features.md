@@ -149,32 +149,33 @@ Protocols with limited support for modification dates only allow to set the modi
 ## Versioning and Sharing
 
 - **File Versions**: List and revert to previous versions of a file.
-- **Share Links**: Create a link to share a file or folder with others.
+- **Download Share Links**: Create a link to [share](../cyberduck/share.md) a file or folder with others using *File → Share…*.
+- **Upload Share Links**: Create a link for others to [upload](../cyberduck/share.md) files to a folder using *File → Request files…*.
 - **Thumbnails**: Display file thumbnails from the server.
 
-| Protocol | File Versions | Share Links | Thumbnails |
-|---|:---:|:---:|:---:|
-| [Local Disk](index.md#local-disk) | ❌ | ❌ | ❌ |
-| [SFTP](sftp/index.md) | ❌ | ❌ | ❌ |
-| [FTP](ftp.md) | ❌ | ❌ | ❌ |
-| [SMB](smb.md) | ❌ | ❌ | ❌ |
-| [WebDAV](webdav/index.md) | ❌ | ❌ | ❌ |
-| [Nextcloud](webdav/nextcloud.md) | ☑️ | ✅ | ❌ |
-| [ownCloud & OpenCloud](webdav/nextcloud.md) | ☑️ | ✅ | ✅ |
-| [Amazon S3](s3/index.md) | ✅ | ✅ | ❌ |
-| [Google Cloud Storage](googlecloudstorage.md) | ✅ | ✅ | ❌ |
-| [OpenStack Swift](openstack/index.md) | ❌ | ❌ | ❌ |
-| [Windows Azure](azure.md) | ❌ | ❌ | ❌ |
-| [Backblaze B2](b2.md) | ✅ | ✅ | ❌ |
-| [Dropbox](dropbox.md) | ✅ | ✅ | ✅ |
-| [Google Drive](googledrive.md) | ☑️ | ✅ | ✅ |
-| [Microsoft OneDrive](onedrive.md) | ✅ | ✅ | ✅ |
-| [Microsoft SharePoint](sharepoint.md) | ✅ | ✅ | ✅ |
-| [Box](box.md) | ❌ | ✅ | ✅ |
-| [Files.com](files.com.md) | ❌ | ✅ | ❌ |
-| [DRACOON](dracoon.md) | ✅ | ✅ | ❌ |
-| [iRODS](irods.md) | ❌ | ❌ | ❌ |
-| [Spectra BlackPearl](spectra.md) | ☑️ | ❌ | ❌ |
+| Protocol | File Versions | Download Share Links | Upload Share Links | Thumbnails |
+|---|:---:|:---:|:---:|:---:|
+| [Local Disk](index.md#local-disk) | ❌ | ❌ | ❌ | ❌ |
+| [SFTP](sftp/index.md) | ❌ | ❌ | ❌ | ❌ |
+| [FTP](ftp.md) | ❌ | ❌ | ❌ | ❌ |
+| [SMB](smb.md) | ❌ | ❌ | ❌ | ❌ |
+| [WebDAV](webdav/index.md) | ❌ | ❌ | ❌ | ❌ |
+| [Nextcloud](webdav/nextcloud.md) | ☑️ | ✅ | ✅ | ❌ |
+| [ownCloud & OpenCloud](webdav/nextcloud.md) | ☑️ | ✅ | ✅ | ✅ |
+| [Amazon S3](s3/index.md) | ✅ | ✅ | ❌ | ❌ |
+| [Google Cloud Storage](googlecloudstorage.md) | ✅ | ✅ | ❌ | ❌ |
+| [OpenStack Swift](openstack/index.md) | ❌ | ❌ | ❌ | ❌ |
+| [Windows Azure](azure.md) | ❌ | ❌ | ❌ | ❌ |
+| [Backblaze B2](b2.md) | ✅ | ✅ | ❌ | ❌ |
+| [Dropbox](dropbox.md) | ✅ | ✅ | ✅ | ✅ |
+| [Google Drive](googledrive.md) | ☑️ | ✅ | ❌ | ✅ |
+| [Microsoft OneDrive](onedrive.md) | ✅ | ✅ | ❌ | ✅ |
+| [Microsoft SharePoint](sharepoint.md) | ✅ | ✅ | ❌ | ✅ |
+| [Box](box.md) | ❌ | ✅ | ❌ | ✅ |
+| [Files.com](files.com.md) | ❌ | ✅ | ❌ | ❌ |
+| [DRACOON](dracoon.md) | ✅ | ✅ | ✅ | ❌ |
+| [iRODS](irods.md) | ❌ | ❌ | ❌ | ❌ |
+| [Spectra BlackPearl](spectra.md) | ☑️ | ❌ | ❌ | ❌ |
 
 :::{admonition} Limited Support
 :class: attention
