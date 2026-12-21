@@ -29,6 +29,7 @@ mountainduck/index
 :caption: Supported Protocols
 protocols/index
 protocols/profiles/index
+protocols/features
 :::
 
 :::{toctree}

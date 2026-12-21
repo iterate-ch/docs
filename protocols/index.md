@@ -142,39 +142,5 @@ You cannot disable default protocols or connection profiles currently in use in 
 :::
 
 ## Features
-### Modification Date
-Retaining the modification date for files uploaded is not supported for all protocols.
 
-:::{admonition} Mountain Duck
-:class: attention
-
-Protocols with limited support for modification dates only allow to set the modification for new files uploaded but not changing it later.
-:::
-
-| Protocol             | Native Support | Limited Support |
-|----------------------| :---: | :---: |
-| Local Disk           | ✅ ||
-| SFTP                 | ✅ ||
-| FTP                  | ✅ ||
-| Google Drive         | ✅ ||
-| Google Cloud Storage | ✅ ||
-| Microsoft OneDrive   | ✅ ||
-| Microsoft Sharepoint | ✅ ||
-| Files.com            | ✅ ||
-| DRACOON              | ✅ ||
-| Backblaze B2         | ❌	| ✅ |
-| Box.com              | ❌	| ✅ |
-| Dropbox              | ❌	| ✅ |
-| Nextcloud            | ❌ | ✅ |
-| ownCloud             | ❌	| ✅ |
-| S3                   | ❌ | ✅ |
-| SMB                  | ❌ | ✅ |
-| Windows Azure        | ❌ | ❌ |
-| OpenStack Object Storage        | ❌ | ❌ |
-
-:::{admonition} Interoperability
-:class: attention
-
-- **WebDAV**: Saving the modification dates requires support from server storing metadata in custom namespace
-- **FTP**: Requires support from server for `MFMT` or `UTIME` extensions
-:::
+Refer to [Features](features.md) for an overview of optional features such as modification date retention, versioning or sharing supported by each protocol.

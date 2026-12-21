@@ -160,13 +160,7 @@ Synchronization is paused when the soft quota is reached.
 :width: 400px
 :::
 
-This quota information is only available for the following protocols:
-- [WebDAV](../../protocols/webdav/index.md)
-- [Google Drive](../../protocols/googledrive.md)
-- [Dropdox](../../protocols/dropbox.md)
-- [Microsoft OneDrive](../../protocols/onedrive.md)
-- [Microsoft Sharepoint](../../protocols/sharepoint.md)
-- [SFTP](../../protocols/sftp/index.md)
+This quota information is only available for protocols with quota support. Refer to [Features](../../protocols/features.md#permissions-and-metadata) for quota support by protocol.
 
 ### View Files from Synology Drive 
 
