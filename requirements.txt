@@ -1,7 +1,4 @@
-sphinx
+sphinx>=8.1
 myst-parser
 sphinx-tabs
 shibuya
-
-# Pin docutils
-docutils~=0.18.0

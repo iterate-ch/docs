@@ -17,7 +17,7 @@
 # -- Project information -----------------------------------------------------
 
 project = 'Cyberduck Help'
-copyright = '2022-2025 iterate GmbH'
+copyright = '2022-%Y iterate GmbH'
 author = 'iterate GmbH'
 
 
@@ -48,16 +48,6 @@ exclude_patterns = ['_build', '.venv', 'Thumbs.db', '.DS_Store', 'README.md']
 html_theme = 'shibuya'
 html_theme_options = {
 	"accent_color": "blue",
-
-	'logo_only': True,
-	'style_nav_header_background': '#5a5a5a',
-	'style_external_links': True,
-	'vcs_pageview_mode': 'edit',
-
-	# Toc options
-    'includehidden': True,
-    'titles_only': False,
-
 	"github_url": "https://github.com/iterate-ch/docs",
 	"mastodon_url": "https://fosstodon.org/@cyberduck"
 }
@@ -89,7 +79,7 @@ html_js_files = [
 ]
 
 master_doc = 'index'
-myst_heading_anchors = 4
+myst_heading_anchors = 5
 myst_enable_extensions = [
 	"html_image",
 	"colon_fence"
