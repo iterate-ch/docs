@@ -194,3 +194,38 @@ html.dark .cd-navbar, html[data-color-mode="dark"] .cd-navbar { background: #2a2
   text-decoration: none;
 }
 html.dark .yue a:hover, html.dark .yue a:focus { color: #fff; }
+
+/* Admonitions styled like the alerts on cyberduck.io (.alert-* in custom.css): tinted background,
+   colored accent on the left, text in the body color */
+.admonition {
+  --cd-alert-bg: #eef7fb; --cd-alert-border: #c9e3ef; --cd-alert-accent: #5bc0de;
+  color: inherit;
+  background-color: var(--cd-alert-bg);
+  border: 1px solid var(--cd-alert-border);
+  border-left: 6px solid var(--cd-alert-accent);
+  border-radius: 8px;
+  padding: 15px 20px;
+}
+.admonition.tip, .admonition.hint {
+  --cd-alert-bg: #f0f8ef; --cd-alert-border: #cfe6cc; --cd-alert-accent: #5cb85c;
+}
+.admonition.warning, .admonition.attention, .admonition.important, .admonition.caution {
+  --cd-alert-bg: #fffbea; --cd-alert-border: #f0e2a8; --cd-alert-accent: #ffd54f;
+}
+.admonition.danger, .admonition.error {
+  --cd-alert-bg: #fdf0ef; --cd-alert-border: #efc8c5; --cd-alert-accent: #d9534f;
+}
+html.dark .admonition, html[data-color-mode="dark"] .admonition {
+  --cd-alert-bg: #222225; --cd-alert-border: #38383d;
+}
+/* No icon on the border and no title bar */
+.admonition::before, .admonition::after { content: none; }
+.admonition p.admonition-title {
+  color: inherit;
+  background: none;
+  --yue-c-code: inherit;
+  --yue-c-bold: inherit;
+  margin: 0 0 .5rem;
+  padding: 0;
+  font-size: 1rem;
+}
