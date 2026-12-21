@@ -13,33 +13,32 @@ Not all features are available for every protocol. Features depend on the capabi
 
 - **Server-Side Copy**: Copy files on the server without downloading and uploading the file contents again.
 - **Recursive Copy, Move and Delete**: Copy, move or delete a folder including its contents with a single request. Otherwise every file contained in the folder is processed individually.
-- **Trash**: Move files to the trash of the account instead of deleting them permanently.
 - **Symbolic Links**: Display and create symbolic links.
 - **Server-Side Search**: Search for files using the search function of the server. Otherwise the search is performed by recursively listing folders.
 
-| Protocol | Server-Side Copy | Recursive Copy | Recursive Move | Recursive Delete | Trash | Symbolic Links | Server-Side Search |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| [Local Disk](index.md#local-disk) | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ | ❌ |
-| [SFTP](sftp/index.md) | ☑️ | ❌ | ✅ | ❌ | ❌ | ✅ | ❌ |
-| [FTP](ftp.md) | ❌ | ❌ | ✅ | ☑️ | ❌ | ☑️ | ❌ |
-| [SMB](smb.md) | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ |
-| [WebDAV](webdav/index.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
-| [Nextcloud](webdav/nextcloud.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
-| [ownCloud & OpenCloud](webdav/nextcloud.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
-| [Amazon S3](s3/index.md) | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
-| [Google Cloud Storage](googlecloudstorage.md) | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
-| [OpenStack Swift](openstack/index.md) | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| [Windows Azure](azure.md) | ✅ | ❌ | ☑️ | ☑️ | ❌ | ❌ | ❌ |
-| [Backblaze B2](b2.md) | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
-| [Dropbox](dropbox.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ |
-| [Google Drive](googledrive.md) | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
-| [Microsoft OneDrive](onedrive.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
-| [Microsoft SharePoint](sharepoint.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
-| [Box](box.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
-| [Files.com](files.com.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
-| [DRACOON](dracoon.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ |
-| [iRODS](irods.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
-| [Spectra BlackPearl](spectra.md) | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ |
+| Protocol | Server-Side Copy | Recursive Copy | Recursive Move | Recursive Delete | Symbolic Links | Server-Side Search |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| [Local Disk](index.md#local-disk) | ✅ | ✅ | ✅ | ❌ | ✅ | ❌ |
+| [SFTP](sftp/index.md) | ☑️ | ❌ | ✅ | ❌ | ✅ | ❌ |
+| [FTP](ftp.md) | ❌ | ❌ | ✅ | ☑️ | ☑️ | ❌ |
+| [SMB](smb.md) | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ |
+| [WebDAV](webdav/index.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
+| [Nextcloud](webdav/nextcloud.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
+| [ownCloud & OpenCloud](webdav/nextcloud.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
+| [Amazon S3](s3/index.md) | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| [Google Cloud Storage](googlecloudstorage.md) | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| [OpenStack Swift](openstack/index.md) | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| [Windows Azure](azure.md) | ✅ | ❌ | ☑️ | ☑️ | ❌ | ❌ |
+| [Backblaze B2](b2.md) | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| [Dropbox](dropbox.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
+| [Google Drive](googledrive.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
+| [Microsoft OneDrive](onedrive.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
+| [Microsoft SharePoint](sharepoint.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
+| [Box](box.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
+| [Files.com](files.com.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
+| [DRACOON](dracoon.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
+| [iRODS](irods.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
+| [Spectra BlackPearl](spectra.md) | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ |
 
 :::{admonition} Limited Support
 :class: attention
