@@ -6,7 +6,7 @@ Not all features are available for every protocol. Features depend on the capabi
 | Symbol | Description |
 |:---:|---|
 | ✅ | Supported |
-| ☑️ | Limited support or depending on server configuration. Refer to the footnote for details. |
+| ☑️ | Limited support or depending on server configuration. Refer to the notes below the table for details. |
 | ❌ | Not supported |
 
 ## Files and Folders
@@ -20,8 +20,8 @@ Not all features are available for every protocol. Features depend on the capabi
 | Protocol | Server-Side Copy | Recursive Copy | Recursive Move | Recursive Delete | Trash | Symbolic Links | Server-Side Search |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | [Local Disk](index.md#local-disk) | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ | ❌ |
-| [SFTP](sftp/index.md) | ☑️[^sftp-copy] | ❌ | ✅ | ❌ | ❌ | ✅ | ❌ |
-| [FTP](ftp.md) | ❌ | ❌ | ✅ | ☑️[^ftp-rmdir] | ❌ | ☑️[^ftp-symlink] | ❌ |
+| [SFTP](sftp/index.md) | ☑️ | ❌ | ✅ | ❌ | ❌ | ✅ | ❌ |
+| [FTP](ftp.md) | ❌ | ❌ | ✅ | ☑️ | ❌ | ☑️ | ❌ |
 | [SMB](smb.md) | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ |
 | [WebDAV](webdav/index.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
 | [Nextcloud](webdav/nextcloud.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
@@ -29,7 +29,7 @@ Not all features are available for every protocol. Features depend on the capabi
 | [Amazon S3](s3/index.md) | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
 | [Google Cloud Storage](googlecloudstorage.md) | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
 | [OpenStack Swift](openstack/index.md) | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| [Windows Azure](azure.md) | ✅ | ❌ | ☑️[^azure-hns] | ☑️[^azure-hns] | ❌ | ❌ | ❌ |
+| [Windows Azure](azure.md) | ✅ | ❌ | ☑️ | ☑️ | ❌ | ❌ | ❌ |
 | [Backblaze B2](b2.md) | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
 | [Dropbox](dropbox.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ |
 | [Google Drive](googledrive.md) | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
@@ -40,6 +40,14 @@ Not all features are available for every protocol. Features depend on the capabi
 | [DRACOON](dracoon.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ |
 | [iRODS](irods.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
 | [Spectra BlackPearl](spectra.md) | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ |
+
+:::{admonition} Limited Support
+:class: attention
+
+- **SFTP**: *Server-Side Copy* requires support from server for the `copy-file` or `copy-data` SFTP extension. Otherwise files are copied by downloading and uploading the file again.
+- **FTP**: *Recursive Delete* requires support from server for `SITE RMDIR` such as with ProFTPD `mod_site_misc`. *Symbolic Links* requires support from server for `SITE SYMLINK`.
+- **Windows Azure**: *Recursive Move* and *Recursive Delete* are only supported for storage accounts with hierarchical namespace enabled (Azure Data Lake Storage).
+:::
 
 ## Transfers
 
@@ -61,25 +69,38 @@ Protocols with limited support for modification dates only allow to set the modi
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | [Local Disk](index.md#local-disk) | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ |
 | [SFTP](sftp/index.md) | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ |
-| [FTP](ftp.md) | ☑️[^ftp-mtime] | ☑️[^ftp-rest] | ❌ | ❌ | ❌ | ❌ | ❌ |
-| [SMB](smb.md) | ☑️[^mtime-upload] | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ |
-| [WebDAV](webdav/index.md) | ☑️[^dav-mtime] | ✅ | ☑️[^dav-iis] | ❌ | ❌ | ❌ | ❌ |
-| [Nextcloud](webdav/nextcloud.md) | ☑️[^mtime-upload] | ✅ | ❌ | ☑️[^nc-chunking] | ✅ | ❌ | ❌ |
-| [ownCloud & OpenCloud](webdav/nextcloud.md) | ☑️[^mtime-upload] | ✅ | ❌ | ☑️[^oc-tus] | ☑️[^oc-tus-checksum] | ❌ | ❌ |
-| [Amazon S3](s3/index.md) | ☑️[^mtime-upload] | ✅ | ❌ | ✅ | ☑️[^multipart-checksum] | ☑️[^multipart-checksum] | ☑️[^s3-aws] |
+| [FTP](ftp.md) | ☑️ | ☑️ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| [SMB](smb.md) | ☑️ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ |
+| [WebDAV](webdav/index.md) | ☑️ | ✅ | ☑️ | ❌ | ❌ | ❌ | ❌ |
+| [Nextcloud](webdav/nextcloud.md) | ☑️ | ✅ | ❌ | ☑️ | ✅ | ❌ | ❌ |
+| [ownCloud & OpenCloud](webdav/nextcloud.md) | ☑️ | ✅ | ❌ | ☑️ | ☑️ | ❌ | ❌ |
+| [Amazon S3](s3/index.md) | ☑️ | ✅ | ❌ | ✅ | ☑️ | ☑️ | ☑️ |
 | [Google Cloud Storage](googlecloudstorage.md) | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ |
-| [OpenStack Swift](openstack/index.md) | ❌ | ✅ | ❌ | ✅ | ☑️[^multipart-checksum] | ☑️[^multipart-checksum] | ❌ |
+| [OpenStack Swift](openstack/index.md) | ❌ | ✅ | ❌ | ✅ | ☑️ | ☑️ | ❌ |
 | [Windows Azure](azure.md) | ❌ | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ |
-| [Backblaze B2](b2.md) | ☑️[^mtime-upload] | ✅ | ❌ | ✅ | ✅ | ✅ | ❌ |
-| [Dropbox](dropbox.md) | ☑️[^mtime-upload] | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ |
+| [Backblaze B2](b2.md) | ☑️ | ✅ | ❌ | ✅ | ✅ | ✅ | ❌ |
+| [Dropbox](dropbox.md) | ☑️ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ |
 | [Google Drive](googledrive.md) | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ |
 | [Microsoft OneDrive](onedrive.md) | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | [Microsoft SharePoint](sharepoint.md) | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| [Box](box.md) | ☑️[^mtime-upload] | ✅ | ❌ | ✅ | ✅ | ✅ | ❌ |
+| [Box](box.md) | ☑️ | ✅ | ❌ | ✅ | ✅ | ✅ | ❌ |
 | [Files.com](files.com.md) | ✅ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ |
-| [DRACOON](dracoon.md) | ✅ | ☑️[^sds-encrypted] | ❌ | ✅ | ❌ | ❌ | ❌ |
+| [DRACOON](dracoon.md) | ✅ | ☑️ | ❌ | ✅ | ❌ | ❌ | ❌ |
 | [iRODS](irods.md) | ✅ | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ |
 | [Spectra BlackPearl](spectra.md) | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ |
+
+:::{admonition} Limited Support
+:class: attention
+
+- **FTP**: *Modification Date* requires support from server for `MFMT`, `SITE UTIME` or `MDTM` extensions. *Resume Download* requires support from server for `REST STREAM`.
+- **SMB**, **Nextcloud**, **ownCloud & OpenCloud**, **Amazon S3**, **Backblaze B2**, **Dropbox**, **Box**: *Modification Date* can only be set for new files uploaded but not changed later.
+- **WebDAV**: *Modification Date* requires support from server storing metadata in custom namespace. *Random Write* is not supported for Microsoft IIS.
+- **Nextcloud**: *Multipart Upload* requires chunked upload capability enabled on the server.
+- **ownCloud & OpenCloud**: *Multipart Upload* requires support for resumable uploads (TUS) on the server such as with ownCloud Infinite Scale and OpenCloud. *Server-Side Checksum Verification* for resumable uploads requires the checksum extension supported by the server.
+- **Amazon S3**, **OpenStack Swift**: *Server-Side Checksum Verification* and *Client-Side Checksum Verification* are not supported for multipart uploads of large files.
+- **Amazon S3**: *Transfer Acceleration* is only available for Amazon Web Services (AWS) S3.
+- **DRACOON**: *Resume Download* is not supported in encrypted data rooms.
+:::
 
 ## Permissions and Metadata
 
@@ -93,26 +114,38 @@ Protocols with limited support for modification dates only allow to set the modi
 | Protocol | UNIX Permissions | Access Control (ACL) | Metadata | Content Type | Locking | Quota |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
 | [Local Disk](index.md#local-disk) | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ |
-| [SFTP](sftp/index.md) | ✅ | ❌ | ❌ | ❌ | ❌ | ☑️[^sftp-quota] |
-| [FTP](ftp.md) | ☑️[^ftp-chmod] | ❌ | ❌ | ❌ | ❌ | ❌ |
+| [SFTP](sftp/index.md) | ✅ | ❌ | ❌ | ❌ | ❌ | ☑️ |
+| [FTP](ftp.md) | ☑️ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | [SMB](smb.md) | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
-| [WebDAV](webdav/index.md) | ❌ | ❌ | ✅ | ❌ | ✅ | ☑️[^dav-quota] |
-| [Nextcloud](webdav/nextcloud.md) | ❌ | ❌ | ✅ | ❌ | ☑️[^nc-lock] | ☑️[^dav-quota] |
+| [WebDAV](webdav/index.md) | ❌ | ❌ | ✅ | ❌ | ✅ | ☑️ |
+| [Nextcloud](webdav/nextcloud.md) | ❌ | ❌ | ✅ | ❌ | ☑️ | ☑️ |
 | [ownCloud & OpenCloud](webdav/nextcloud.md) | ❌ | ❌ | ✅ | ❌ | ✅ | ✅ |
 | [Amazon S3](s3/index.md) | ❌ | ✅ | ✅ | ✅ | ❌ | ❌ |
 | [Google Cloud Storage](googlecloudstorage.md) | ❌ | ✅ | ✅ | ✅ | ❌ | ❌ |
 | [OpenStack Swift](openstack/index.md) | ❌ | ❌ | ✅ | ❌ | ❌ | ✅ |
 | [Windows Azure](azure.md) | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ |
 | [Backblaze B2](b2.md) | ❌ | ✅ | ✅ | ✅ | ❌ | ❌ |
-| [Dropbox](dropbox.md) | ❌ | ❌ | ❌ | ❌ | ☑️[^dropbox-pro] | ✅ |
+| [Dropbox](dropbox.md) | ❌ | ❌ | ❌ | ❌ | ☑️ | ✅ |
 | [Google Drive](googledrive.md) | ❌ | ❌ | ✅ | ✅ | ❌ | ✅ |
-| [Microsoft OneDrive](onedrive.md) | ❌ | ❌ | ❌ | ❌ | ✅ | ☑️[^onedrive-quota] |
-| [Microsoft SharePoint](sharepoint.md) | ❌ | ❌ | ❌ | ❌ | ✅ | ☑️[^sharepoint-quota] |
+| [Microsoft OneDrive](onedrive.md) | ❌ | ❌ | ❌ | ❌ | ✅ | ☑️ |
+| [Microsoft SharePoint](sharepoint.md) | ❌ | ❌ | ❌ | ❌ | ✅ | ☑️ |
 | [Box](box.md) | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ |
 | [Files.com](files.com.md) | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ |
 | [DRACOON](dracoon.md) | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
 | [iRODS](irods.md) | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | [Spectra BlackPearl](spectra.md) | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ |
+
+:::{admonition} Limited Support
+:class: attention
+
+- **SFTP**: *Quota* requires support from server for the `space-available` or `statvfs@openssh.com` SFTP extension.
+- **FTP**: *UNIX Permissions* are not supported for servers with a Windows NT system type.
+- **WebDAV**, **Nextcloud**: *Quota* requires support from server for quota properties defined in RFC 4331.
+- **Nextcloud**: *Locking* requires the *Files Lock* app (`files_lock`) installed and enabled on the server.
+- **Dropbox**: *Locking* is only available for Dropbox Professional, Standard, Advanced and Enterprise accounts.
+- **Microsoft OneDrive**: *Quota* is only supported when setting the *Path* in the bookmark configuration to a folder different from `/`.
+- **Microsoft SharePoint**: *Quota* is only supported when setting the *Path* in the bookmark configuration to a *Drives* folder in a SharePoint site folder.
+:::
 
 ## Versioning and Sharing
 
@@ -127,22 +160,30 @@ Protocols with limited support for modification dates only allow to set the modi
 | [FTP](ftp.md) | ❌ | ❌ | ❌ |
 | [SMB](smb.md) | ❌ | ❌ | ❌ |
 | [WebDAV](webdav/index.md) | ❌ | ❌ | ❌ |
-| [Nextcloud](webdav/nextcloud.md) | ☑️[^nc-versions] | ✅ | ❌ |
-| [ownCloud & OpenCloud](webdav/nextcloud.md) | ☑️[^nc-versions] | ✅ | ✅ |
+| [Nextcloud](webdav/nextcloud.md) | ☑️ | ✅ | ❌ |
+| [ownCloud & OpenCloud](webdav/nextcloud.md) | ☑️ | ✅ | ✅ |
 | [Amazon S3](s3/index.md) | ✅ | ✅ | ❌ |
 | [Google Cloud Storage](googlecloudstorage.md) | ✅ | ✅ | ❌ |
 | [OpenStack Swift](openstack/index.md) | ❌ | ❌ | ❌ |
 | [Windows Azure](azure.md) | ❌ | ❌ | ❌ |
 | [Backblaze B2](b2.md) | ✅ | ✅ | ❌ |
 | [Dropbox](dropbox.md) | ✅ | ✅ | ✅ |
-| [Google Drive](googledrive.md) | ☑️[^drive-versions] | ✅ | ✅ |
+| [Google Drive](googledrive.md) | ☑️ | ✅ | ✅ |
 | [Microsoft OneDrive](onedrive.md) | ✅ | ✅ | ✅ |
 | [Microsoft SharePoint](sharepoint.md) | ✅ | ✅ | ✅ |
 | [Box](box.md) | ❌ | ✅ | ✅ |
 | [Files.com](files.com.md) | ❌ | ✅ | ❌ |
 | [DRACOON](dracoon.md) | ✅ | ✅ | ❌ |
 | [iRODS](irods.md) | ❌ | ❌ | ❌ |
-| [Spectra BlackPearl](spectra.md) | ☑️[^spectra-revert] | ❌ | ❌ |
+| [Spectra BlackPearl](spectra.md) | ☑️ | ❌ | ❌ |
+
+:::{admonition} Limited Support
+:class: attention
+
+- **Nextcloud**, **ownCloud & OpenCloud**: *File Versions* requires the versioning capability enabled on the server.
+- **Google Drive**: Previous versions can be listed but not reverted to.
+- **Spectra BlackPearl**: *File Versions* is limited to reverting to a previous version.
+:::
 
 ## Bucket and Container Configuration
 
@@ -169,29 +210,3 @@ Configuration options available in *File → Info* for buckets and containers of
 
 - **Send Command**: Send arbitrary commands to the server is supported for [SFTP](sftp/index.md) and [FTP](ftp.md).
 - **Archives**: Create and expand archives on the server is supported for [SFTP](sftp/index.md).
-
-[^sftp-copy]: Requires support from server for the `copy-file` or `copy-data` SFTP extension. Otherwise files are copied by downloading and uploading the file again.
-[^sftp-quota]: Requires support from server for the `space-available` or `statvfs@openssh.com` SFTP extension.
-[^ftp-rmdir]: Requires support from server for `SITE RMDIR` such as with ProFTPD `mod_site_misc`.
-[^ftp-symlink]: Requires support from server for `SITE SYMLINK`.
-[^ftp-mtime]: Requires support from server for `MFMT`, `SITE UTIME` or `MDTM` extensions to set the modification date.
-[^ftp-rest]: Requires support from server for `REST STREAM`.
-[^ftp-chmod]: Not supported for servers with a Windows NT system type.
-[^dav-mtime]: Saving the modification dates requires support from server storing metadata in custom namespace.
-[^dav-iis]: Not supported for Microsoft IIS.
-[^dav-quota]: Requires support from server for quota properties defined in RFC 4331.
-[^mtime-upload]: Modification date can only be set for new files uploaded but not changed later.
-[^azure-hns]: Only for storage accounts with hierarchical namespace enabled (Azure Data Lake Storage).
-[^nc-chunking]: Requires chunked upload capability enabled on the server.
-[^oc-tus]: Requires support for resumable uploads (TUS) on the server such as with ownCloud Infinite Scale and OpenCloud.
-[^nc-lock]: Requires the *Files Lock* app (`files_lock`) installed and enabled on the server.
-[^nc-versions]: Requires the versioning capability enabled on the server.
-[^dropbox-pro]: Only available for Dropbox Professional, Standard, Advanced and Enterprise accounts.
-[^drive-versions]: Previous versions can be listed but not reverted to.
-[^sds-encrypted]: Not supported in encrypted data rooms.
-[^spectra-revert]: Reverting to a previous version only.
-[^multipart-checksum]: Not supported for multipart uploads of large files.
-[^oc-tus-checksum]: For resumable uploads (TUS) requires the checksum extension supported by the server.
-[^onedrive-quota]: Only supported when setting the *Path* in the bookmark configuration to a folder different from `/`.
-[^sharepoint-quota]: Only supported when setting the *Path* in the bookmark configuration to a *Drives* folder in a SharePoint site folder.
-[^s3-aws]: Only for Amazon Web Services (AWS) S3.
