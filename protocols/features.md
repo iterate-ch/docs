@@ -54,8 +54,8 @@ Not all features are available for every protocol. Features depend on the capabi
 - **Modification Date**: Retain the modification date of files uploaded.
 - **Resume Download**: Resume interrupted downloads and read from arbitrary offsets in files.
 - **Multipart Upload**: Upload large files in multiple segments in parallel.
-- **Server-Side Checksum Verification**: The checksum of the file is calculated prior to the upload and sent with the request for the server to verify the integrity of the file received.
-- **Client-Side Checksum Verification**: The checksum of the file is calculated while uploading and compared with the checksum returned by the server when the upload is complete.
+- **Server-Side Checksum Verification**: The checksum of the file is calculated prior to the upload and sent with the request for the server to verify the integrity of the file received. Requires *Preferences → Transfers → Checksum → Uploads → Verify checksum* to be enabled unless the checksum is required by the server.
+- **Client-Side Checksum Verification**: The checksum of the file is calculated while uploading and compared with the checksum returned by the server when the upload is complete. Requires *Preferences → Transfers → Checksum → Uploads → Verify checksum* to be enabled.
 
 :::{admonition} Mountain Duck
 :class: attention
@@ -96,6 +96,8 @@ Protocols with limited support for modification dates only allow to set the modi
 - **Nextcloud**: *Multipart Upload* requires chunked upload capability enabled on the server.
 - **ownCloud & OpenCloud**: *Multipart Upload* requires support for resumable uploads (TUS) on the server such as with ownCloud Infinite Scale and OpenCloud. *Server-Side Checksum Verification* for resumable uploads requires the checksum extension supported by the server.
 - **Amazon S3**, **OpenStack Swift**: *Server-Side Checksum Verification* and *Client-Side Checksum Verification* are not supported for multipart uploads of large files.
+- **Amazon S3**: *Server-Side Checksum Verification* is always enabled for buckets with Object Lock enabled.
+- **Box**: *Server-Side Checksum Verification* is always enabled.
 - **DRACOON**: *Resume Download* is not supported in encrypted data rooms.
 :::
 
