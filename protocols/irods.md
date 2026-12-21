@@ -18,7 +18,7 @@ Requires iRODS 4.3.2 or newer.
 
 ## Connecting
 
-To connect to an iRODS server, you must create a [connection profile](index.md#connection-profiles) and store it in the _Profiles_ folder in the [application support folder](../cyberduck/support.md#application-support-folder).
+To connect to an iRODS server, you must create a [connection profile](profiles/index.md) and store it in the _Profiles_ folder in the [application support folder](../cyberduck/support.md#application-support-folder).
 
 :::{important}
 - Cyberduck [9.4.0](https://cyberduck.io/changelog/) or later required
@@ -26,13 +26,13 @@ To connect to an iRODS server, you must create a [connection profile](index.md#c
 
 Cyberduck does not provide a preconfigured profile for iRODS. However, a template is provided near the bottom of this page to ease the configuration process. See [Connection Profile Template](#connection-profile-template) for more information.
 
-All configuration properties described on this page are also documented in the [connection profile](index.md#connection-profiles) template.
+All configuration properties described on this page are also documented in the [connection profile](profiles/index.md) template.
 
 ### Authentication
 
 #### Authentication with the Native scheme
 
-To authenticate, set the **Authorization** value to `native` or `standard` in the [connection profile](index.md#connection-profiles). Defaults to `native`.
+To authenticate, set the **Authorization** value to `native` or `standard` in the [connection profile](profiles/index.md). Defaults to `native`.
 
 ```
     <key>Authorization</key>
@@ -47,7 +47,7 @@ To authenticate, set the **Authorization** value to `native` or `standard` in th
 PAM requires a secure connection to the server. See [Secure Communication](#secure-communication) to learn more.
 :::
 
-To authenticate with PAM, set the **Authorization** value to `pam_password` or `pam` in the [connection profile](index.md#connection-profiles).
+To authenticate with PAM, set the **Authorization** value to `pam_password` or `pam` in the [connection profile](profiles/index.md).
 
 ```
     <key>Authorization</key>
@@ -58,7 +58,7 @@ To authenticate with PAM, set the **Authorization** value to `pam_password` or `
 
 #### Configuring the iRODS Zone
 
-The zone of the target server must be specified before connecting to it. To do that, set the **Region** value in the [connection profile](index.md#connection-profiles).
+The zone of the target server must be specified before connecting to it. To do that, set the **Region** value in the [connection profile](profiles/index.md).
 
 ```
     <key>Region</key>
@@ -67,7 +67,7 @@ The zone of the target server must be specified before connecting to it. To do t
 
 ### Secure Communication
 
-To require secure communication, you must first set the **Client Server Negotiation** value to `CS_NEG_REQUIRE` in the [connection profile](index.md#connection-profiles).
+To require secure communication, you must first set the **Client Server Negotiation** value to `CS_NEG_REQUIRE` in the [connection profile](profiles/index.md).
 
 ```
     <key>Properties</key>
@@ -100,7 +100,7 @@ Next, configure the encryption values to match those of the server. Consult the 
 
 #### Storage Resource
 
-To upload files to a specific resource, set the **Destination Resource** value in the [connection profile](index.md#connection-profiles). The specified resource must be the root of a resource hierarchy. This property supersedes any resource defined by the **Region** property.
+To upload files to a specific resource, set the **Destination Resource** value in the [connection profile](profiles/index.md). The specified resource must be the root of a resource hierarchy. This property supersedes any resource defined by the **Region** property.
 
 ```
     <key>Properties</key>
@@ -147,7 +147,7 @@ The default values for parallel transfer are shown below. Descriptions of each p
 
 ### Trash Policy
 
-To delete data objects and collections permanently, set the **Delete Objects Permanently** value to `yes` in the [connection profile](index.md#connection-profiles). Defaults to `no`.
+To delete data objects and collections permanently, set the **Delete Objects Permanently** value to `yes` in the [connection profile](profiles/index.md). Defaults to `no`.
 
 ```
     <key>Properties</key>

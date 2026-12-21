@@ -110,37 +110,6 @@ Open a window to browse your local hard disk to drag files for download or uploa
 If folder contents are not shown, make sure to grant access from Mountain Duck in *System Settings → Privacy & Security → Files and Folders*.
 :::
 
-## Connection Profiles
-
-[Connection profiles](profiles/index.md) (`.cyberduckprofile`) are plugins describing specific connection settings for a hosting provider to make it easier to setup a connection to your provider. A connection profile is installed and adds a provider option in the protocol selection drop down menu in the *Connection* and *Bookmark* panels. No need to enter the connection details manually other than credentials.
-
-### Preferences → Profiles
-
-Select connection protocols in _Preferences → Profiles_ to be installed in addition to the default protocols listed below. Either scroll through the list or use the search function to look for a specific profile. The connection profile will be installed after enabling the corresponding checkbox. To disable a connection profile simply uncheck the checkbox. The profile will be disabled after closing the application.
-
-:::::{tabs}
-::::{group-tab} macOS
-
-:::{image} _images/Preferences_Profiles_macOS.png
-:alt: macOS
-:width: 600px
-:::
-
-::::
-::::{group-tab} Windows
-
-:::{image} _images/Preferences_Profiles.png
-:alt: Windows
-:width: 500px
-:::
-
-::::
-:::::
-
-:::{note}
-You cannot disable default protocols or connection profiles currently in use in any bookmark.
-:::
-
 ## Features
 
 Refer to [Features](features.md) for an overview of optional features such as modification date retention, versioning or sharing supported by each protocol.

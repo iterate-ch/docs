@@ -8,18 +8,44 @@ google_client_id
 aws_oidc
 :::
 
-[Connection profiles](../../cyberduck/connection.md#connection-profiles) (`.cyberduckprofile`) are documents describing connection settings for a hosting provider.
-
-:::{note}
-Connection profiles can be installed from *Preferences → Profiles*.
-:::
+Connection profiles (`.cyberduckprofile`) are plugins describing specific connection settings for a hosting provider to
+make it easier to setup a connection to your provider. A connection profile is installed and adds a provider option in
+the protocol selection drop down menu in the *Connection* and *Bookmark* panels. No need to enter the connection details
+manually other than credentials.
 
 - [Third-Party S3 providers](../s3/providers.md)
 - [OpenStack Providers](../openstack/index.md#third-party-providers)
 
 ## Installation
 
-Connection profiles can be activated by either installing the file by double-clicking a `.cyberduckprofile` file to open and register or enabling in _Preferences → Profiles_.
+Connection profiles can be activated by either installing the file by double-clicking a `.cyberduckprofile` file to open
+and register or enabling in _Preferences → Profiles_. Select connection protocols in _Preferences → Profiles_ to be
+installed in addition to the default protocols listed below. Either scroll through the list or use the search function
+to look for a specific profile. The connection profile will be installed after enabling the corresponding checkbox. To
+disable a connection profile simply uncheck the checkbox. The profile will be disabled after closing the application.
+
+:::::{tabs}
+::::{group-tab} macOS
+
+:::{image} _images/Preferences_Profiles_macOS.png
+:alt: macOS
+:width: 600px
+:::
+
+::::
+::::{group-tab} Windows
+
+:::{image} _images/Preferences_Profiles.png
+:alt: Windows
+:width: 500px
+:::
+
+::::
+:::::
+
+:::{note}
+You cannot disable default protocols or connection profiles currently in use in any bookmark.
+:::
 
 ## Contributing Connection Profiles
 

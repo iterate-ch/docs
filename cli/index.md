@@ -204,7 +204,7 @@ Paths can either denote a remote file `ftps://user@example.net/resource` or fold
 
 You can install additional [connection profiles](../protocols/profiles/index.md) in
 the [application support directory](#profiles). Use the `--profile` option to reference
-a [connection profile](../protocols/index.md#connection-profiles) file to use not installed in the standard location.
+a [connection profile](../protocols/profiles/index.md) file to use not installed in the standard location.
 
 :::{tip}
 Install connection profiles in [Cyberduck](../cyberduck/index.md) from _Preferences → Profiles_

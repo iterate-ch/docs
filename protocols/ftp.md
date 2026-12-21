@@ -8,7 +8,7 @@ FTP & FTP-TLS
 
 ## Providers
 
-Settings are specific to service providers. Use the provided [connection profiles](index.md#connection-profiles).
+Settings are specific to service providers. Use the provided [connection profiles](profiles/index.md).
 
 :::{note}
 Connection profiles can be installed from *Preferences → Profiles*.
