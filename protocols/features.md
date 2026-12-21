@@ -106,8 +106,8 @@ Protocols with limited support for modification dates only allow to set the modi
 - **Access Control (ACL)**: Read and change access control lists in *File → Info → Permissions*.
 - **Metadata**: Read and edit custom metadata in *File → Info → Metadata*.
 - **Content Type**: Set the MIME content type for files uploaded.
-- **Locking**: Lock files on the server when opening documents for editing with [Mountain Duck](../mountainduck/locking.md).
-- **Quota**: Display the used and available storage space.
+- **Locking**: Lock files on the server when opening documents for editing. Only available in [Mountain Duck](../mountainduck/locking.md).
+- **Quota**: Display the used and available storage space as the disk space of the mounted volume. Only available in [Mountain Duck](../mountainduck/connect/index.md#quota-support).
 
 | Protocol | UNIX Permissions | Access Control (ACL) | Metadata | Content Type | Locking | Quota |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -150,7 +150,7 @@ Protocols with limited support for modification dates only allow to set the modi
 - **File Versions**: List and revert to previous versions of a file.
 - **Download Share Links**: Create a link to [share](../cyberduck/share.md) a file or folder with others using *File → Share…*.
 - **Upload Share Links**: Create a link for others to [upload](../cyberduck/share.md) files to a folder using *File → Request files…*.
-- **Thumbnails**: Display file thumbnails from the server.
+- **Thumbnails**: Display file thumbnails from the server. Only available in [Mountain Duck](../mountainduck/index.md).
 
 | Protocol | File Versions | Download Share Links | Upload Share Links | Thumbnails |
 |---|:---:|:---:|:---:|:---:|
