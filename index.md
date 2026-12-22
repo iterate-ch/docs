@@ -46,44 +46,39 @@ cryptomator/index
 tutorials/index
 ```
 
+Documentation for Cyberduck, Mountain Duck and Cyberduck CLI. All three connect to the same servers and cloud storage. Choose the one that fits how you want to work with your files.
+
+## Applications
+
+| Application | Use it to |
+|---|---|
+| <img src="https://cdn.cyberduck.io/img/cyberduck-icon-rect-128.png" alt="Cyberduck Application Icon" width="32"><br/>**[Cyberduck](cyberduck/index.md)**<br/>macOS, Windows | Browse servers and cloud storage in a dedicated application and transfer, synchronize, edit and share files. Free and open-source software. |
+| <img src="https://cdn.mountainduck.io/images/mountainduck_y_256.png" alt="Mountain Duck Application Icon" width="32"><br/>**[Mountain Duck](mountainduck/index.md)**<br/>macOS, Windows | Mount servers and cloud storage as a disk in Finder and File Explorer, open files with any application and keep them available offline. |
+| <img src="https://cdn.cyberduck.io/img/cli32.png" alt="Cyberduck CLI Icon" width="32"><br/>**[Cyberduck CLI](cli/index.md)**<br/>macOS, Windows, Linux | Transfer and synchronize files from the command line, in scripts and in continuous integration. |
+
+## Getting Started
+
+- **Cyberduck** — [Install](cyberduck/installation.md), [open a connection](cyberduck/connection.md) and [transfer files](cyberduck/transfer.md).
+- **Mountain Duck** — [Install](mountainduck/installation/index.md), [add a bookmark](mountainduck/interface.md#bookmarks) and [choose a connect mode](mountainduck/connect/index.md).
+- **Cyberduck CLI** — [Install](cli/index.md#installation) and look up the [commands](cli/index.md#commands).
+
+## Connect to Servers and Cloud Storage
+
+- **[Supported Protocols](protocols/index.md)** — Connection instructions for [FTP](protocols/ftp.md), [SFTP](protocols/sftp/index.md), [WebDAV](protocols/webdav/index.md), [SMB](protocols/smb.md), [Amazon S3](protocols/s3/index.md), [Google Cloud Storage](protocols/googlecloudstorage.md), [Microsoft Azure](protocols/azure.md), [OneDrive](protocols/onedrive.md), [SharePoint](protocols/sharepoint.md), [Google Drive](protocols/googledrive.md), [Dropbox](protocols/dropbox.md) and more.
+- **[Connection Profiles](protocols/profiles/index.md)** — Preconfigured settings for hosting and cloud storage providers.
+- **[Features](protocols/features.md)** — Compare which features are supported by each protocol.
+
+## Guides
+
+- **[Cryptomator](cryptomator/index.md)** — Encrypt files on your computer before they are uploaded using Cryptomator interoperable vaults.
+- **[Tutorials](tutorials/index.md)** — Step-by-step instructions for single sign-on and multi-factor authentication with [Amazon S3](tutorials/index.md#amazon-s3), private keys and SSH agents with [SFTP](tutorials/index.md#sftp-and-ssh), [automation](tutorials/index.md#configuration-and-automation) and more.
+
 ## Support
 
-If you have a feature request or bug to report you can open a new ticket. The pages below has all the information on how to collect relevant log files.
+Look for a solution in the documentation first, then open a ticket. The support pages describe how to report a bug, request a feature and collect log files.
 
-- [Cyberduck Support](https://docs.cyberduck.io/cyberduck/support/)
-- [Mountain Duck Support](https://docs.mountainduck.io/mountainduck/support/)
-- [CLI Support](https://docs.duck.sh/cli/support/)
-
-## [Cyberduck](cyberduck/index.md)
-
-:::{image} https://cdn.cyberduck.io/img/cyberduck-icon-rect-128.png
-:alt: Cyberduck Application Icon
-:width: 128px
-:::
-
-Cyberduck is a libre server and cloud storage browser for Mac and Windows. With an easy-to-use interface, connect to servers, enterprise file sharing, and cloud storage.
-
-### [Frequently Asked Questions (FAQ)](cyberduck/faq.md)
-
-Read more about system requirements, registration keys and incompatibilities.
-
-## [Mountain Duck](mountainduck/index.md)
-
-:::{image} https://cdn.mountainduck.io/images/mountainduck_y_256.png
-:alt: Mountain Duck Application Icon
-:width: 128px
-:::
-
-Mountain Duck lets you mount server and cloud storage as a disk in Finder on macOS and the File Explorer on Windows with a minimal User Interface and Smart Synchronisation feature that allows making files available offline.
-
-## [Client-side Encryption (Cryptomator)](cryptomator/index.md)
-
-Support for client side encryption with Cryptomator interoperable vaults. Transparent, client-side encryption to secure your data on any server or cloud storage. Encryption for data at rest prevents unauthorized access regardless of the server or cloud storage infrastructure.
-
-## [Command Line Interface](cli/index.md)
-
-Command Line Interface (CLI) for Mac, Windows & Linux.
-
-## [Supported Protocols](protocols/index.md#protocols)
-
-All major server and cloud storage protocols are supported to connect to just about any server or cloud storage.
+| Product | Common Questions | Get Support |
+|---|---|---|
+| **Cyberduck** | [FAQ](cyberduck/faq.md) | [Cyberduck Support](cyberduck/support.md) |
+| **Mountain Duck** | [Known Issues](mountainduck/issues/index.md), [Licensing](mountainduck/support/licensing.md) | [Mountain Duck Support](mountainduck/support/index.md) |
+| **Cyberduck CLI** | [Known Issues](cli/index.md#known-issues) | [CLI Support](cli/support.md) |
