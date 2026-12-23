@@ -159,10 +159,23 @@ The module `/usr/lib/ssh-keychain.dylib` included with macOS for smartcards pair
 ::::
 ::::{group-tab} Windows
 
-No module is bundled with the application and no card is used with the default configuration. Install the module for your card such as [OpenSC](https://github.com/OpenSC/OpenSC/releases) for Windows (64-bit) and set the [hidden configuration option](../../tutorials/hidden_properties.md) `connection.keystore.pkcs11.library` to the path of the module. Write the path with forward slashes.
+No module is bundled with the application and no module is used by default. Install [OpenSC](https://github.com/OpenSC/OpenSC/releases) for Windows (64-bit) and refer to the module with the [`PKCS11Provider`](#configuration-file) directive in `~/.ssh/config`. Write the path with forward slashes.
 
 ```
-connection.keystore.pkcs11.library=C:/Program Files/OpenSC Project/OpenSC/pkcs11/opensc-pkcs11.dll
+Host *
+    PKCS11Provider C:/Program Files/OpenSC Project/OpenSC/pkcs11/opensc-pkcs11.dll
+```
+
+Alternatively set the [hidden configuration option](../../tutorials/hidden_properties.md) `connection.keystore.pkcs11.library.find` to `true` to use the module `opensc-pkcs11.dll` from the default installation folder `C:\Program Files\OpenSC Project\OpenSC\pkcs11` for all connections. This option also enables the module to read a [client certificate](../webdav/index.md#client-certificate-on-smartcard) from the smartcard.
+
+```
+connection.keystore.pkcs11.library.find=true
+```
+
+To use a module installed elsewhere or from the vendor of your card instead, set the [`PKCS11Provider`](#configuration-file) directive in `~/.ssh/config` or the [hidden configuration option](../../tutorials/hidden_properties.md) `connection.keystore.pkcs11.library` to the path of the module. Write the path with forward slashes.
+
+```
+connection.keystore.pkcs11.library=C:/Program Files/Vendor/pkcs11.dll
 ```
 
 :::{note}
@@ -251,14 +264,14 @@ Alternatively you can select the public key file in the [bookmark](../../cyberdu
 ### Kerberos (GSSAPI) Authentication
 
 :::{important}
-* Cyberduck [9.6.0](https://cyberduck.io/changelog/) or later required
+* Cyberduck [9.7.0](https://cyberduck.io/changelog/) or later required
 :::
 
 Authentication with the method `gssapi-with-mic` using a _Kerberos_ ticket obtained with `kinit` is supported. The method is attempted after public key authentication and before prompting for a password when no password is saved for the bookmark. Without a valid ticket the login continues with the next authentication method. Connect using the fully qualified hostname matching the service principal of the server.
 
 The Kerberos configuration is read from the default location such as `/etc/krb5.conf`. Without a configuration, the realm of the server is assumed to be the realm of your ticket and the KDC is looked up from DNS. On Windows, the ticket is read from [MIT Kerberos for Windows](https://web.mit.edu/kerberos/dist/) when installed. Disable Kerberos authentication with the [hidden configuration option](../../tutorials/hidden_properties.md) `ssh.authentication.gssapi.enable` set to `false`.
 
-Set the realm of the server in _Kerberos Realm_ of the [bookmark](../../cyberduck/bookmarks.md#bookmark-options) when the server belongs to a different realm than your ticket.
+Map the hostname to the [realm of the server](../../tutorials/sftp_kerberos.md#kerberos-realm-of-the-server) in the Kerberos configuration when the server belongs to a different realm than your ticket.
 
 :::{admonition} Tutorial
 :class: tip
