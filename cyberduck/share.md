@@ -22,6 +22,7 @@ The table below shows the protocols which support to share files using _Share…
 | [Google Drive](../protocols/googledrive.md)              | ✅          | ✅        | ❌                  |
 | [DRACOON](../protocols/dracoon.md)                       | ✅          | ✅        | ✅                  |
 | [Box](../protocols/box.md)                               | ✅          | ✅        | ❌                  |
+| [pCloud](../protocols/pcloud.md)                         | ✅          | ✅        | ❌                  |
 
 ## Providers
 
@@ -275,6 +276,24 @@ folder. Choose *Skip* to create a public URL without password protection. A Box 
 :alt: Download Share Box
 :width: 400px
 :::
+
+::::
+:::::
+
+### pCloud
+
+For connections to [pCloud](../protocols/pcloud.md).
+
+:::::{tabs}
+::::{group-tab} Cyberduck
+
+Create public download links by choosing *File → Share…*. A pCloud account is not required to open the URL.
+
+::::
+::::{group-tab} Mountain Duck
+
+Create public download links for files and folders by choosing *Share…* from
+the [context menu](../mountainduck/interface.md#share). A pCloud account is not required to open the URL.
 
 ::::
 :::::

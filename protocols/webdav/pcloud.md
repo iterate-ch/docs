@@ -5,6 +5,10 @@ pCloud
 
 ## Connecting
 
+:::{tip}
+Cyberduck 9.8.0 and later supports [pCloud](../pcloud.md) using the pCloud API. WebDAV access is not required.
+:::
+
 :::{attention}
 WebDAV access is only available for paid plans.
 :::

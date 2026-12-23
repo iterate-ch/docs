@@ -28,6 +28,7 @@ File are copied using either a server-side operation or by downloading and uploa
 | [Dropbox](../protocols/dropbox.md)                       |              ✅               |                         |
 | [Google Drive](../protocols/googledrive.md)              |              ✅               |                         |
 | [Box](../protocols/box.md)                               |              ✅               |                         |
+| [pCloud](../protocols/pcloud.md)                         |              ✅               |                         |
 |                                                          |
 | [DRACOON](../protocols/dracoon.md)                       |              ✅               |                         |
 | [Files.com](../protocols/files.com.md)                   |              ✅               |                         |

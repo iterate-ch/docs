@@ -105,6 +105,7 @@ The following protocols support server-sided copying without intermediate downlo
 - [Google Cloud Storage](../protocols/googlecloudstorage.md)
 - [Files.com](../protocols/files.com.md)
 - [Box](../protocols/box.md)
+- [pCloud](../protocols/pcloud.md)
 - [Backblaze B2](../protocols/b2.md)
 
 ### Copy Files and Folders to Different Server

@@ -19,6 +19,7 @@ googledrive
 onedrive
 sharepoint
 box
+pcloud
 files.com
 dracoon
 irods
@@ -69,6 +70,7 @@ Access your files without syncing them to your computer. Use [Mountain Duck](../
 | **[Google Drive](googledrive.md)** | My Drive and shared drives. |
 | **[Dropbox](dropbox.md)** | Dropbox with support to share and request files. |
 | **[Box](box.md)** | Box with multi-factor authentication using the Box API. |
+| **[pCloud](pcloud.md)** | pCloud accounts in the US and EU data regions using the pCloud API. |
 | **[Nextcloud & ownCloud](webdav/nextcloud.md)** | Self-hosted or managed Nextcloud and ownCloud with support for sharing and versions. |
 | **[DRACOON](dracoon.md)** | Enterprise file sharing from ISO 27001 certified data centers with end-to-end encryption. |
 | **[Files.com](files.com.md)** | Files.com REST API with two-factor authentication. |

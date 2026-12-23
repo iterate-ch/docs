@@ -311,6 +311,7 @@ quoted `duck --upload "scheme://hostname/path with/spaces" "/Path/To/Local/File 
 | [Dropbox](../protocols/dropbox.md)                   | No                                                 | `dropbox:/<path>`                                       | `dropbox:<path>`                                       |
 | [Google Drive](../protocols/googledrive.md)          | No                                                 | `googledrive:/<path>`                                   | `googledrive:<path>`                                   |
 | [Box](../protocols/box.md)                           | No                                                 | `box:/<path>`                                           | `box:<path>`                                           |
+| [pCloud](../protocols/pcloud.md)                     | No                                                 | `pcloud:/<path>`                                        | `pcloud:<path>`                                        |
 |                                                      |
 | [DRACOON](../protocols/dracoon.md)                   | Yes (`dracoon://<hostname>/<path>`)                |                                                         |                                                        |
 | Spectra S3 (HTTPS)                                   | Yes<br/>(`spectra://<hostname>/<container>/<key>`) |                                                         |                                                        |
