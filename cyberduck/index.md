@@ -30,6 +30,19 @@ Cyberduck is a libre server and cloud storage browser for macOS and Windows. Con
 
 Cyberduck is free software licensed under the GPL. Refer to the [FAQ](faq.md#is-cyberduck-free) for donations, registration keys and the Mac App Store version.
 
+<div class="admonition tip cd-sponsor">
+<small class="cd-sponsor-muted cd-sponsor-label">For organizations</small>
+<h3>Your company relies on Cyberduck? Become a sponsor.</h3>
+<ul class="check-list">
+<li>Volume registration keys for your organization</li>
+<li>Priority support with response times <small>(Silver and Gold)</small></li>
+<li>Compliance documents for procurement <small>(Silver and Gold)</small></li>
+<li>Invoice billing and purchase orders</li>
+</ul>
+<p><a class="cd-btn cd-btn-success" href="https://cyberduck.io/sponsor/">Sponsor Cyberduck</a></p>
+<p><small class="cd-sponsor-muted">Bronze, Silver and Gold plans</small></p>
+</div>
+
 ## Getting Started
 
 1. **[Install](installation.md)** Cyberduck and check the [system requirements](installation.md#system-requirements).

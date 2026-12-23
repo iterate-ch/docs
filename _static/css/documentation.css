@@ -229,3 +229,16 @@ html.dark .admonition, html[data-color-mode="dark"] .admonition {
   padding: 0;
   font-size: 1rem;
 }
+
+/* Sponsor banner like on cyberduck.io/help. The box is a tip admonition, .check-list comes from custom.css */
+.cd-sponsor { clear: both; margin: 2rem 0; line-height: 1.428571429; }
+.yue .cd-sponsor h3 { margin: 0 0 10px; font-size: 24px; line-height: 1.2; }
+.yue .cd-sponsor p { margin: 0; line-height: inherit; }
+.cd-sponsor small { font-size: 80%; }
+.cd-sponsor-muted { color: #777; }
+.cd-sponsor-label { text-transform: uppercase; }
+.yue .cd-sponsor ul.check-list { list-style: none; padding: 0; margin: 10px 0 15px; }
+.yue .cd-sponsor ul.check-list li { margin: 0; padding: 3px 0 3px 22px; line-height: inherit; }
+.yue .cd-sponsor .cd-btn, .yue .cd-sponsor .cd-btn:hover, .yue .cd-sponsor .cd-btn:focus { color: #fff; }
+.cd-sponsor .cd-btn { margin: 0 0 10px; padding: 10px 16px; font-size: 18px; line-height: 1.3333333; border-radius: 10px; }
+html.dark .cd-sponsor small, html[data-color-mode="dark"] .cd-sponsor small { color: #9b9ba2; }
