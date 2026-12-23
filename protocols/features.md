@@ -35,6 +35,7 @@ Not all features are available for every protocol. Features depend on the capabi
 | [Microsoft OneDrive](onedrive.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
 | [Microsoft SharePoint](sharepoint.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
 | [Box](box.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
+| [pCloud](pcloud.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
 | [Files.com](files.com.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
 | [DRACOON](dracoon.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
 | [iRODS](irods.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
@@ -81,6 +82,7 @@ Protocols with limited support for modification dates only allow to set the modi
 | [Microsoft OneDrive](onedrive.md) | ✅ | ✅ | ❌ | ❌ | ❌ |
 | [Microsoft SharePoint](sharepoint.md) | ✅ | ✅ | ❌ | ❌ | ❌ |
 | [Box](box.md) | ☑️ | ✅ | ✅ | ✅ | ✅ |
+| [pCloud](pcloud.md) | ☑️ | ✅ | ❌ | ❌ | ❌ |
 | [Files.com](files.com.md) | ✅ | ✅ | ✅ | ❌ | ❌ |
 | [DRACOON](dracoon.md) | ✅ | ☑️ | ✅ | ❌ | ❌ |
 | [iRODS](irods.md) | ✅ | ✅ | ❌ | ✅ | ❌ |
@@ -90,7 +92,7 @@ Protocols with limited support for modification dates only allow to set the modi
 :class: attention
 
 - **FTP**: *Modification Date* requires support from server for `MFMT`, `SITE UTIME` or `MDTM` extensions. *Resume Download* requires support from server for `REST STREAM`.
-- **SMB**, **Nextcloud**, **ownCloud & OpenCloud**, **Amazon S3**, **Backblaze B2**, **Dropbox**, **Box**: *Modification Date* can only be set for new files uploaded but not changed later.
+- **SMB**, **Nextcloud**, **ownCloud & OpenCloud**, **Amazon S3**, **Backblaze B2**, **Dropbox**, **Box**, **pCloud**: *Modification Date* can only be set for new files uploaded but not changed later.
 - **WebDAV**: *Modification Date* requires support from server storing metadata in custom namespace.
 - **Nextcloud**: *Multipart Upload* requires chunked upload capability enabled on the server.
 - **ownCloud & OpenCloud**: *Multipart Upload* requires support for resumable uploads (TUS) on the server such as with ownCloud Infinite Scale and OpenCloud. *Server-Side Checksum Verification* for resumable uploads requires the checksum extension supported by the server.
@@ -128,6 +130,7 @@ Protocols with limited support for modification dates only allow to set the modi
 | [Microsoft OneDrive](onedrive.md) | ❌ | ❌ | ❌ | ❌ | ✅ | ☑️ |
 | [Microsoft SharePoint](sharepoint.md) | ❌ | ❌ | ❌ | ❌ | ✅ | ☑️ |
 | [Box](box.md) | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ |
+| [pCloud](pcloud.md) | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
 | [Files.com](files.com.md) | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ |
 | [DRACOON](dracoon.md) | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
 | [iRODS](irods.md) | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
@@ -171,6 +174,7 @@ Protocols with limited support for modification dates only allow to set the modi
 | [Microsoft OneDrive](onedrive.md) | ✅ | ✅ | ❌ | ✅ |
 | [Microsoft SharePoint](sharepoint.md) | ✅ | ✅ | ❌ | ✅ |
 | [Box](box.md) | ❌ | ✅ | ❌ | ✅ |
+| [pCloud](pcloud.md) | ❌ | ✅ | ❌ | ✅ |
 | [Files.com](files.com.md) | ❌ | ✅ | ❌ | ❌ |
 | [DRACOON](dracoon.md) | ✅ | ✅ | ✅ | ❌ |
 | [iRODS](irods.md) | ❌ | ❌ | ❌ | ❌ |
