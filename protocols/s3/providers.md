@@ -5,6 +5,7 @@ Third-Party Providers
 :hidden:
 :titlesonly:
 alibaba
+cdntr
 cloudflare
 cynny
 digitalocean
